@@ -8,17 +8,21 @@
 
 ## 1. ¿Qué modelo o arquitectura usaron?
 
-[COMPLETAR CON EL MODELO FINAL DE BRAYAN. Base: CNN del starter. Recibe las horas t-2, t-1 y t del GFS (17×13×4) más la hora del día, extrae rasgos a baja resolución, los lleva a la grilla de 3 km con interpolación por coordenadas (`grid_sample`), les suma el relieve (DEM) y un mapa estático aprendido, y predice la anomalía respecto de la climatología de cada hora. Describir aquí los cambios que hicieron sobre esa base.]
+Una **U-Net que trabaja directamente en la grilla de 3 km** (`app/red.py`, entrenada en `train/submission_notebook.ipynb`):
+
+- **Entradas:** las horas t-2, t-1 y t del GFS (17×13×4), normalizadas. Pasan por dos caminos: un encoder convolucional a baja resolución, que capta la situación de gran escala (incluidos los ~1° de margen alrededor de la zona) y se lleva a la grilla de 3 km con `grid_sample` por coordenadas reales, y el GFS interpolado directamente a 3 km. A eso se suman el relieve (DEM), sus pendientes norte-sur y este-oeste, el relieve local (DEM menos su versión suavizada), latitud y longitud, un mapa estático aprendido, la climatología de esa hora y la hora del día.
+- **Salida:** la anomalía de RH, T, U y V respecto de la climatología horaria, en la grilla de 70×35.
+- **Pérdida:** MSE ponderado por variable según su peso en la métrica oficial (RMSE dividido entre el RMSE de la climatología).
+- **Validación:** corte temporal, con las últimas dos semanas de junio de 2024 como validación y sin split aleatorio.
+- **Modelo final:** reentrenado con toda la data de train (febrero a junio) y ensamble de semillas. La app carga esos mismos pesos y promedia igual que el notebook.
 
 | | |
 |---|---|
-| Arquitectura | [CNN encoder–decoder con relieve / …] |
-| Parámetros / tamaño de los pesos | [… parámetros · … MB] |
-| Score en el leaderboard público | [0.48857 o el de la submission final] |
-| Score en tu validación local | [… (últimas 2 semanas de junio)] |
-| Tiempo de inferencia (24 horas de pronóstico) y hardware | [< 1 s en CPU de laptop: medir] |
-
-Validación: corte temporal con las últimas dos semanas de junio de 2024 como validación, sin split aleatorio.
+| Arquitectura | U-Net 3 niveles + encoder GFS a baja resolución, ensamble de semillas |
+| Parámetros / tamaño de los pesos | ~1.2 M parámetros por red · [completar] MB |
+| Score en el leaderboard público | [completar] |
+| Score en tu validación local | [completar, sale en el notebook] |
+| Tiempo de inferencia (24 horas de pronóstico) y hardware | [medir: segundos en CPU de laptop] |
 
 ## 2. ¿Para quién es y qué problema le resuelve?
 
