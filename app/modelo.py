@@ -73,7 +73,7 @@ class Modelo:
             self.tipo = "unet"
             self.redes = []
             for sd in ckpt["estados"]:
-                r = RedUNet(static); r.load_state_dict(sd); r.eval(); self.redes.append(r)
+                r = RedUNet(static, w=ckpt.get("ancho", 48)); r.load_state_dict(sd); r.eval(); self.redes.append(r)
         else:                                                   # CNN del starter (un solo state_dict)
             self.tipo = "starter"
             r = _construir_red(static, "cpu"); r.load_state_dict(ckpt); r.eval(); self.redes = [r]
