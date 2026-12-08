@@ -6,6 +6,8 @@ El pronóstico a 3 km que necesita un andinista o un guía para decidir **cuánd
 
 Las apps de clima comunes usan el pronóstico global GFS, con celdas de ~27 km: un mismo número para Huaraz, un campo base y un nevado. Ventana de Cumbre toma ese mismo GFS, lo pasa por nuestro modelo de IA (entrenado para imitar al modelo físico WRF a 3 km) y responde lo que importa antes de salir:
 
+- **Mapa interactivo de la cordillera:** la grilla de 3 km sobre un mapa real, por día y hora, con capas de riesgo, sensación térmica, viento, temperatura y humedad, y la opción de compararla con el GFS sin nuestro modelo.
+- **¿A dónde conviene ir?** Comparador de las 8 rutas: la mejor ventana de cada una, ordenadas de mejor a peor, y un semáforo por día para elegir destino y fecha.
 - **¿Cuál es la mejor ventana para salir** en las próximas 24 a 72 horas, según la duración de mi salida y el horario en que puedo estar en ruta?
 - **Hora por hora en mi punto:** temperatura, sensación térmica, viento y humedad, con semáforo 🟢🟡🔴 y el motivo.
 - **Mapa "app común vs. nuestro modelo":** la sensación térmica a 27 km frente a 3 km, con las rutas marcadas.
@@ -68,6 +70,8 @@ GFS actual (Open-Meteo, 17×13, ~27 km)
 │   ├── app.py                 ← la app (Streamlit)
 │   ├── modelo.py              ← carga y aplica nuestro modelo
 │   ├── montana.py             ← lógica para andinistas
+│   ├── estilo.py              ← diseño visual (boletín de montaña)
+│   ├── mapa.py                ← mapa interactivo de la grilla de 3 km
 │   ├── gfs_forecast.py        ← GFS actual desde Open-Meteo (plantilla oficial)
 │   └── ejemplo_producto.py    ← ejemplo de la plantilla (no se usa)
 ├── train/

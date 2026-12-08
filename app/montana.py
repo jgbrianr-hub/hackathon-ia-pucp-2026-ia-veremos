@@ -171,3 +171,34 @@ def parte_whatsapp(nombre, filas, ventana, altura_celda):
     lineas.append("Fuente: GFS (NOAA/Open-Meteo) llevado a 3 km con nuestro modelo de IA. "
                   "Es un pronóstico: confirma en campo y con tu guía.")
     return "\n".join(lineas)
+
+
+ESTADO = {0: "🟢", 1: "🟡", 2: "🔴"}
+
+
+def comparar_rutas(Y, times, static, horas=6, desde=2, hasta=18):
+    """Para cada ruta: su mejor ventana en todo el periodo y el estado de cada día.
+
+    Devuelve una lista de dicts ordenada de mejor a peor ventana."""
+    filas_out = []
+    for nombre, (lat, lon) in RUTAS.items():
+        if nombre.startswith("Huaraz"):   # punto de partida, no destino
+            continue
+        filas, (i, j) = serie_punto(Y, times, static, lat, lon)
+        v = mejor_ventana(filas, horas=horas, desde=desde, hasta=hasta)
+        por_dia = {}
+        for d in sorted({f["hora_lima"].date() for f in filas}):
+            vd = mejor_ventana([f for f in filas if f["hora_lima"].date() == d],
+                               horas=horas, desde=desde, hasta=hasta)
+            por_dia[d] = None if vd is None else (max(f["riesgo"] for f in vd[3]), vd[0])
+        fila = {"ruta": nombre, "altura": float(static["dem"][i, j]), "ventana": v, "por_dia": por_dia}
+        if v:
+            b = v[3]
+            fila.update(riesgo=max(f["riesgo"] for f in b), puntaje=v[2],
+                        st_min=min(f["ST"] for f in b), viento_max=max(f["viento_kmh"] for f in b),
+                        motivo=max(b, key=lambda f: (f["riesgo"], f["viento_kmh"]))["motivo"])
+        else:
+            fila.update(riesgo=3, puntaje=np.inf, st_min=np.nan, viento_max=np.nan,
+                        motivo="sin ventana de esa duración en el horario elegido")
+        filas_out.append(fila)
+    return sorted(filas_out, key=lambda r: (r["riesgo"], r["puntaje"]))

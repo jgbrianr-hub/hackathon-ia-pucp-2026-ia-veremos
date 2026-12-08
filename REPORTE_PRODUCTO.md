@@ -63,7 +63,7 @@ Ventana de Cumbre responde **"¿cuándo salgo?"** con el detalle de un modelo f�
 1. `gfs_forecast.py` descarga el GFS actual de Open-Meteo para la grilla de 17×13 y lo guarda en caché por una hora.
 2. `modelo.py` arma las ventanas [t-2, t-1, t], normaliza con las mismas estadísticas del entrenamiento y aplica **nuestro modelo de Kaggle, con los mismos pesos**. Devuelve mapas de 70×35 a 3 km de RH, T, U y V para cada hora.
 3. `montana.py` convierte esos mapas en lo que entiende el usuario: temperatura en °C, velocidad y dirección del viento (a partir de U y V), sensación térmica (con T y viento) y probable nubosidad (con RH). Asigna un semáforo por hora y busca el bloque de horas seguidas con menor riesgo.
-4. `app.py` muestra la recomendación, la tabla hora por hora, el mapa de 3 km frente al GFS interpolado y el parte de WhatsApp.
+4. `app.py` abre con un **comparador de rutas**: para las 8 rutas busca la mejor ventana de la salida que el usuario indicó, las ordena de mejor a peor y arma un semáforo por día. Así responde a dónde conviene ir y qué día. Un **mapa interactivo** muestra la grilla de 3 km sobre un mapa real, por hora y por capa (riesgo, sensación térmica, viento, temperatura, humedad), y permite compararla con el GFS sin nuestro modelo. Luego, para la ruta elegida, muestra la recomendación, la tabla hora por hora, el mapa de 3 km frente al GFS interpolado y el parte de WhatsApp.
 
 No se reentrena nada con Open-Meteo: el GFS es solo la entrada del modelo.
 
