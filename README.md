@@ -1,139 +1,83 @@
-# Hackathon IA PUCP 2026 · Repositorio base
+# ⛰️ Ventana de Cumbre · Cordillera Blanca
 
-**DSC PUCP × Grupo de Inteligencia Artificial PUCP (IA-PUCP)**
+**Equipo IA veremos · Hackathon IA PUCP 2026**
 
-Convierte el pronóstico global del clima (GFS, ~27 km) en mapas de alta resolución (3 km) de humedad, temperatura y viento para la Cordillera Blanca, y llévalo a un producto que le sirva a alguien real.
+El pronóstico a 3 km que necesita un andinista o un guía para decidir **cuándo salir a la ruta**.
 
-> **Lleva tu modelo más allá de la métrica.**
+Las apps de clima comunes usan el pronóstico global GFS, con celdas de ~27 km: un mismo número para Huaraz, un campo base y un nevado. Ventana de Cumbre toma ese mismo GFS, lo pasa por nuestro modelo de IA (entrenado para imitar al modelo físico WRF a 3 km) y responde lo que importa antes de salir:
 
-Este repositorio es la **plantilla de tu equipo**: tiene la estructura, el starter del modelo y un ejemplo de producto que ya corre. Las reglas completas están en las **bases** y el detalle de cómo participar, en la **Guía del participante**. Si hay una contradicción, prevalecen las bases.
+- **¿Cuál es la mejor ventana para salir** en las próximas 24 a 72 horas, según la duración de mi salida y el horario en que puedo estar en ruta?
+- **Hora por hora en mi punto:** temperatura, sensación térmica, viento y humedad, con semáforo 🟢🟡🔴 y el motivo.
+- **Mapa "app común vs. nuestro modelo":** la sensación térmica a 27 km frente a 3 km, con las rutas marcadas.
+- **Parte para WhatsApp,** listo para pegar en el grupo de la cordada.
 
-## 0. Crea el repositorio de tu equipo
+Puntos incluidos: Huaraz, Laguna Churup, Laguna 69 / Llanganuco, campo base Huascarán, Refugio Perú (Pisco), Laguna Parón, campo base Ishinca, Vallunaraju y Pastoruri.
 
-1. Arriba a la derecha, haz clic en **Use this template → Create a new repository**.
-2. Créalo en la cuenta de un integrante, **público**, con el nombre que quieran.
-3. Agrega a los demás integrantes como colaboradores (*Settings → Collaborators*).
-4. Clónalo y trabaja ahí. La URL de ese repositorio es tu entregable B.
+**Video pitch:** [link]
+**Integrantes:** Brayan Chumpitaz Angeles · Korayma Heleen Nieto Ramirez · Jose Cortez Flores · Brian Jurado Gamero
+
+---
+
+## Cómo correrlo (5 minutos)
+
+```bash
+git clone https://github.com/jgbrianr-hub/hackathon-ia-pucp-2026-ia-veremos.git
+cd hackathon-ia-pucp-2026-ia-veremos
+python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+1. **Relieve:** baja `static.npz` de la [pestaña Data de la competencia](https://www.kaggle.com/competitions/hackathon-ia-pucp-2026/data) y ponlo en `data/`. La data no se sube a este repositorio porque las reglas no permiten redistribuirla.
+2. **Pesos:** `models/modelo.pt` y `models/normalizacion.npz` ya están en el repo (los genera el notebook de entrenamiento).
+3. **Ejecuta:**
+
+```bash
+streamlit run app/app.py
+```
+
+Se abre en `http://localhost:8501`. La primera carga descarga el GFS actual de Open-Meteo (gratis, sin API key) y lo guarda en caché por una hora.
+
+## Cómo funciona
+
+```text
+GFS actual (Open-Meteo, 17×13, ~27 km)
+   └─ app/gfs_forecast.py        ventanas [t-2, t-1, t]
+       └─ app/modelo.py          NUESTRO MODELO DE KAGGLE → mapas 70×35 a 3 km (RH, T, U, V)
+           └─ app/montana.py     sensación térmica, viento, semáforo, mejor ventana, parte de WhatsApp
+               └─ app/app.py     interfaz (Streamlit)
+```
+
+- El producto usa **los mismos pesos** de nuestra submission final de Kaggle. Para entrenar y para la submission se usó **solo la data oficial**; el GFS de Open-Meteo es únicamente la entrada del modelo en el producto.
+- Sensación térmica: fórmula de *wind chill* de Environment Canada / NWS (válida con T ≤ 10 °C y viento > 4.8 km/h).
+- Semáforo (ajustable en la app): 🔴 viento ≥ 32 km/h o sensación ≤ −6 °C · 🟡 viento ≥ 22 km/h, sensación ≤ 0 °C o humedad ≥ 90 % · 🟢 el resto.
+
+## Modelo y reproducibilidad
+
+- `train/submission_notebook.ipynb`: notebook reproducible que entrena el modelo solo con la data oficial y genera el `submission.csv` de nuestra submission final. Corre en Kaggle (GPU T4) o Colab.
+- La última celda (`train/celda_exportar_modelo.py`) guarda `models/modelo.pt` y `models/normalizacion.npz`, que son los que carga la app.
+- Detalle del modelo, validación y limitaciones: [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md).
 
 ## Estructura
 
 ```text
-├── README.md               ← esta guía (reemplázala por la de tu producto al final)
-├── REPORTE_PRODUCTO.md     ← reporte que completa tu equipo
-├── requirements.txt
-├── data/                   ← aquí bajas la data de Kaggle (no se sube a GitHub)
+├── app/
+│   ├── app.py                 ← la app (Streamlit)
+│   ├── modelo.py              ← carga y aplica nuestro modelo
+│   ├── montana.py             ← lógica para andinistas
+│   ├── gfs_forecast.py        ← GFS actual desde Open-Meteo (plantilla oficial)
+│   └── ejemplo_producto.py    ← ejemplo de la plantilla (no se usa)
 ├── train/
-│   └── starter_notebook.ipynb   ← de la data oficial al submission.csv (score ≈ 0.40)
-├── models/                 ← pesos de tu modelo final
-└── app/                    ← tu producto
-    ├── gfs_forecast.py     ← descarga el pronóstico GFS en el formato de tu modelo
-    └── ejemplo_producto.py ← ejemplo de punta a punta: GFS → modelo → alerta de heladas
+│   ├── submission_notebook.ipynb
+│   └── celda_exportar_modelo.py
+├── models/                    ← pesos del modelo final
+├── data/                      ← aquí va static.npz (no se sube)
+└── REPORTE_PRODUCTO.md
 ```
 
-## 1. Baja la data (desde Kaggle)
-
-La data **no está en este repositorio** (pesa más de lo que GitHub acepta). Bájala desde la pestaña *Data* de la competencia o con la API de Kaggle, desde la raíz del repositorio:
-
-```bash
-pip install kaggle
-kaggle competitions download -c hackathon-ia-pucp-2026
-unzip hackathon-ia-pucp-2026.zip -d data/
-```
-
-| Archivo | Contenido |
-|---|---|
-| `train.npz` | `X` (2935, 17, 13, 4) GFS · `Y` (2935, 70, 35, 4) WRF · `times` — 18 feb a 30 jun 2024 |
-| `test.npz` | `X` (792, 17, 13, 4) · `times` — 2 jul a 4 ago 2024 (sin `Y`: eso es lo que predices) |
-| `static.npz` | `dem` (70, 35) en metros y las coordenadas de ambas grillas |
-| `sample_submission.csv` | Formato de envío, lleno con la climatología (score 0) |
-
-**Convenciones**
-
-- Variables, en este orden: `RH` (%), `T` (K), `U` (m/s), `V` (m/s).
-- GFS 17×13: **fila 0 = norte**. WRF y DEM 70×35: **fila 0 = sur**. Columna 0 = oeste en ambas.
-- `times` en formato `YYYYMMDDHH` y en **UTC** (hora de Perú = UTC − 5).
-- Valida con un corte temporal (por ejemplo, las últimas 2 semanas de junio). **Nunca** con un split aleatorio.
-
-## 2. Entrena tu modelo (`train/`)
-
-```bash
-python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-jupyter notebook train/starter_notebook.ipynb
-```
-
-El starter carga la data de `data/`, valida con la métrica oficial, entrena una CNN chica con el relieve, genera `submission.csv` y guarda los pesos en `models/modelo.pt`. También corre en Kaggle (pestaña *Code* de la competencia, con *GPU T4*) o en Google Colab.
-
-Úsalo como punto de partida: tu versión final debe quedar en `train/` como un **notebook reproducible** que, corrido de principio a fin solo con la data oficial, entrene tu modelo y genere el `submission.csv` de tu submission final.
-
-## 3. Construye tu producto (`app/`)
-
-Tu producto usa **el mismo modelo** con el que compites en Kaggle, alimentado con el pronóstico GFS de Open-Meteo. Alrededor puedes agregar lo que quieras: LLMs, traducción, alertas, otras fuentes de datos.
-
-```python
-from gfs_forecast import get_gfs_forecast, make_windows
-
-X, times = get_gfs_forecast(forecast_hours=48, cache_path="gfs_cache.npz")
-# X: (horas, 17, 13, 4) = RH (%), T (K), U, V (m/s) · times en UTC
-Xw, tw = make_windows(X, times)   # (horas, 3, 17, 13, 4) = [t-2, t-1, t]
-# normaliza igual que en tu entrenamiento y pásalo a tu modelo
-
-# Fechas pasadas (opcional, solo para el producto):
-Xp, tp = get_gfs_forecast(start_date="2026-07-01", end_date="2026-07-07")
-```
-
-Prueba el ejemplo de punta a punta (necesita `data/static.npz`):
-
-```bash
-python app/ejemplo_producto.py
-```
-
-Genera `app/salidas/alerta_heladas.png`. Luego reemplaza la función `predecir()` por tu modelo, cargando los pesos de `models/`, y construye tu producto sobre esa base (o reemplázalo por completo).
-
-**Usa caché.** Cada descarga de la grilla completa cuenta como ~221 llamadas al plan gratis de Open-Meteo (5,000 por hora). Guarda el resultado y refréscalo cada 1 a 6 horas; no descargues en cada consulta del usuario.
-
-**Regla de datos:** `gfs_forecast.py` es solo para el producto. Para entrenar y para la submission de Kaggle solo se puede usar la data oficial de la competencia.
-
-## 4. Lo que debe tener tu repositorio al entregar
-
-- [ ] `README.md` reescrito para tu producto: qué hace y para quién, cómo instalarlo y ejecutarlo en pocos pasos, el link al video pitch y los integrantes del equipo.
-- [ ] **Un notebook reproducible de entrenamiento** en `train/` que, corrido de principio a fin solo con la data oficial, entrene tu modelo y genere el `submission.csv` de tu submission final. Fija las semillas, usa rutas relativas y déjalo con las salidas guardadas. Debe poder correr en Kaggle o Colab. Con nombre `submission_notebook.ipynb`
-- [ ] **Los pesos del modelo** en `models/`. Guarda solo los pesos, no el estado del optimizador. Si aun así pasan de 100 MB (el límite de GitHub), súbelos a Google Drive o Hugging Face, con acceso para cualquiera con el link, y pon el link en el README.
-- [ ] El código del producto en `app/`, que carga **esos mismos pesos**.
-- [ ] `requirements.txt` con las versiones de las librerías que usaste.
-- [ ] Ninguna clave de API en el código: usa variables de entorno.
-- [ ] `REPORTE_PRODUCTO.md` completo (ver abajo).
-
-### El reporte del producto
-
-Completa `REPORTE_PRODUCTO.md` respondiendo sus 6 preguntas, de forma breve:
-
-1. ¿Qué modelo o arquitectura usaron?
-2. ¿Para quién es y qué problema le resuelve?
-3. ¿Cuál es la propuesta de valor del producto?
-4. ¿Por qué tu producto es diferente a algo usual?
-5. ¿Cómo usa el producto la salida de tu modelo?
-6. Limitaciones y próximos pasos.
-
-El jurado lo lee durante la preselección: es la forma más rápida de que entienda tu solución antes de ver el video.
-
-## Fechas clave (hora de Lima)
-
-| Hito | Fecha |
-|---|---|
-| Cierre de inscripciones | lun 7 dic, 23:59 |
-| **Cierre de Kaggle y entregables** | **mar 8 dic, 23:59** |
-| Anuncio de finalistas | jue 10 dic |
-| Final presencial | sáb 12 dic, 2:00–5:00 p. m., auditorio de FACI (PUCP) |
-
-## Referencia
+## Data
 
 Carhuancho, C., Villanueva, E., Yarlequé, C., Principe, R. E., & Castromonte, M. (2025). *Generating high-resolution climate data in the Andes using artificial intelligence: A lightweight alternative to the WRF model.* Artificial Intelligence in Geosciences, 6, 100143. https://doi.org/10.1016/j.aiig.2025.100143
 
-La data de esta competencia fue reprocesada para el reto: no compares tus resultados con las métricas del paper.
+Ventana de Cumbre es una herramienta de apoyo. No reemplaza el criterio de un guía certificado ni la observación en campo.
 
-## Contacto
-
-DSC PUCP · dsc.pucp@gmail.com · Daniel Malca, organizador · daniel.malca@pucp.edu.pe
-
-Dudas sobre la data o las reglas: en el grupo de participantes.
+Licencia: MIT.
