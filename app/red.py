@@ -66,22 +66,23 @@ def _bloque(cin, cout):
 
 class RedUNet(nn.Module):
     """
-    Entrada: x (B, 3, 17, 13, 4) GFS normalizado [t-2, t-1, t], h (B,) hora UTC,
+    Entrada: x (B, n_t, 17, 13, 4) GFS normalizado (ventana de n_t horas), h (B,) hora UTC,
              climn (B, 4, 70, 35) referencia normalizada: la climatología de esa hora (modo "clim")
              o el GFS interpolado a 3 km con corrección por altura (modo "gfs").
     Salida : (B, 70, 35, 4) desviación normalizada respecto de esa referencia.
     """
 
-    def __init__(self, static, w=48, wb=64):
+    def __init__(self, static, w=48, wb=64, n_t=3):
         super().__init__()
+        self.n_t = n_t                                                   # horas de GFS en la ventana
         self.register_buffer("grid", torch.tensor(grilla_muestreo(static)))
         self.register_buffer("est", torch.tensor(rasgos_estaticos(static))[None])
         self.enc = nn.Sequential(
-            nn.Conv2d(14, wb, 3, padding=1), nn.GELU(),
+            nn.Conv2d(4 * n_t + 2, wb, 3, padding=1), nn.GELU(),
             nn.Conv2d(wb, wb, 3, padding=1), nn.GELU(),
             nn.Conv2d(wb, wb, 3, padding=1), nn.GELU())
         self.aprendido = nn.Parameter(torch.zeros(1, 8, 70, 35))
-        cin = wb + 12 + 6 + 8 + 4 + 2
+        cin = wb + 4 * n_t + 6 + 8 + 4 + 2
         self.d1 = _bloque(cin, w)
         self.d2 = _bloque(w, 2 * w)
         self.d3 = _bloque(2 * w, 4 * w)
@@ -91,7 +92,7 @@ class RedUNet(nn.Module):
 
     def forward(self, x, h, climn):
         B = x.shape[0]
-        x = x.permute(0, 1, 4, 2, 3).reshape(B, 12, 17, 13)
+        x = x.permute(0, 1, 4, 2, 3).reshape(B, 4 * self.n_t, 17, 13)
         ang = 2 * np.pi * h / 24
         hh = torch.stack([torch.sin(ang), torch.cos(ang)], 1)[..., None, None]
         g = self.grid.expand(B, -1, -1, -1)

@@ -26,6 +26,7 @@ st.set_page_config(page_title="Ventana de Cumbre · Cordillera Blanca", page_ico
 
 STATIC_PATH = RAIZ / "data" / "static.npz"
 CACHE = APP / "gfs_cache.npz"
+HORAS_CONTEXTO = 2
 
 
 @st.cache_resource
@@ -41,17 +42,15 @@ def cargar_modelo(_static):
     return Modelo(_static)
 
 
-@st.cache_data(ttl=3600, show_spinner="Descargando el pronóstico GFS de Open-Meteo…")
-def pronostico(horas):
-    X, t = get_gfs_forecast(forecast_hours=horas, cache_path=str(CACHE), cache_max_age_h=1.0)
-    return X, t
-
-
-@st.cache_data(show_spinner="Bajando el GFS a 3 km con nuestro modelo…")
+@st.cache_data(ttl=3600, show_spinner="Descargando el GFS y aplicando nuestro modelo…")
 def downscaling(horas):
     static = cargar_static()
-    X, t = pronostico(horas)
+    X, t = get_gfs_forecast(forecast_hours=horas, past_hours=HORAS_CONTEXTO,
+                            cache_path=str(CACHE), cache_max_age_h=1.0)
+    if len(t) <= HORAS_CONTEXTO:
+        raise ValueError(f"Open-Meteo devolvió solo {len(t)} horas de pronóstico.")
     Xw, t = make_windows(X, t)
+    Xw, t = Xw[HORAS_CONTEXTO:], t[HORAS_CONTEXTO:]
     Y = cargar_modelo(static).predecir(Xw, t)
     Ygfs = interpolar_gfs(Xw[:, -1], static)
     return Y, Ygfs, t

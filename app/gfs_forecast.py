@@ -27,6 +27,7 @@ No la uses para bajar más data de entrenamiento ni para la submission de Kaggle
 """
 import json
 import os
+import tempfile
 import time
 from datetime import datetime, timezone
 
@@ -86,8 +87,11 @@ def get_gfs_forecast(forecast_hours=48, past_hours=2, start_date=None, end_date=
     if cache_path and not start_date and os.path.exists(cache_path):
         age_h = (time.time() - os.path.getmtime(cache_path)) / 3600
         if age_h < cache_max_age_h:
-            d = np.load(cache_path)
-            return d["X"], d["times"]
+            with np.load(cache_path) as d:
+                if ("forecast_hours" in d and "past_hours" in d
+                        and d["forecast_hours"].item() == forecast_hours
+                        and d["past_hours"].item() == past_hours):
+                    return d["X"], d["times"]
 
     LA, LO = np.meshgrid(LATS, LONS, indexing="ij")
     pts = list(zip(LA.ravel().tolist(), LO.ravel().tolist()))
@@ -118,8 +122,17 @@ def get_gfs_forecast(forecast_hours=48, past_hours=2, start_date=None, end_date=
     ok = ~np.isnan(X).any(axis=(1, 2, 3))
     X, t = X[ok], t[ok]
 
-    if cache_path and not start_date:
-        np.savez_compressed(cache_path, X=X, times=t)
+    if cache_path and not start_date and len(t) == forecast_hours + past_hours:
+        cache_temp = tempfile.NamedTemporaryFile(dir=os.path.dirname(os.path.abspath(cache_path)),
+                                                 delete=False)
+        try:
+            with cache_temp:
+                np.savez_compressed(cache_temp, X=X, times=t,
+                                    forecast_hours=forecast_hours, past_hours=past_hours)
+            os.replace(cache_temp.name, cache_path)
+        finally:
+            if os.path.exists(cache_temp.name):
+                os.unlink(cache_temp.name)
     return X, t
 
 

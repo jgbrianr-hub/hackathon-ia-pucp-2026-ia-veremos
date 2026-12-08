@@ -1,0 +1,104 @@
+Dispositivo: NVIDIA GeForce GTX 1650 | precisión mixta: False | ancho: 48
+[gfs] ep 01 loss 0.4985 (13s) | val 0.1550 {'RH': np.float32(12.317), 'T': np.float32(1.474), 'U': np.float32(2.115), 'V': np.float32(1.933)}
+[gfs] ep 02 loss 0.3133 (12s) | val 0.2349 {'RH': np.float32(10.916), 'T': np.float32(1.324), 'U': np.float32(1.919), 'V': np.float32(1.785)}
+[gfs] ep 03 loss 0.2788 (12s) | val 0.2372 {'RH': np.float32(11.573), 'T': np.float32(1.236), 'U': np.float32(1.94), 'V': np.float32(1.759)}
+[gfs] ep 04 loss 0.2731 (12s) | val 0.2342 {'RH': np.float32(11.107), 'T': np.float32(1.233), 'U': np.float32(2.004), 'V': np.float32(1.784)}
+[gfs] ep 05 loss 0.2664 (12s) | val 0.2457 {'RH': np.float32(10.897), 'T': np.float32(1.199), 'U': np.float32(1.974), 'V': np.float32(1.776)}
+[gfs] ep 06 loss 0.2513 (12s) | val 0.2915 {'RH': np.float32(10.154), 'T': np.float32(1.193), 'U': np.float32(1.778), 'V': np.float32(1.679)}
+[gfs] ep 07 loss 0.2283 (12s) | val 0.2900 {'RH': np.float32(11.093), 'T': np.float32(1.144), 'U': np.float32(1.758), 'V': np.float32(1.649)}
+[gfs] ep 08 loss 0.2161 (12s) | val 0.3238 {'RH': np.float32(10.775), 'T': np.float32(1.004), 'U': np.float32(1.716), 'V': np.float32(1.593)}
+[gfs] ep 09 loss 0.2044 (12s) | val 0.3180 {'RH': np.float32(10.689), 'T': np.float32(1.0), 'U': np.float32(1.733), 'V': np.float32(1.638)}
+[gfs] ep 10 loss 0.1969 (12s) | val 0.3396 {'RH': np.float32(10.367), 'T': np.float32(0.978), 'U': np.float32(1.673), 'V': np.float32(1.579)}
+[gfs] ep 11 loss 0.1879 (12s) | val 0.3336 {'RH': np.float32(10.439), 'T': np.float32(0.97), 'U': np.float32(1.695), 'V': np.float32(1.606)}
+[gfs] ep 12 loss 0.1794 (12s) | val 0.3507 {'RH': np.float32(10.053), 'T': np.float32(0.947), 'U': np.float32(1.654), 'V': np.float32(1.574)}
+[gfs] ep 13 loss 0.1713 (12s) | val 0.3588 {'RH': np.float32(9.376), 'T': np.float32(0.947), 'U': np.float32(1.659), 'V': np.float32(1.584)}
+[gfs] ep 14 loss 0.1642 (12s) | val 0.3492 {'RH': np.float32(9.861), 'T': np.float32(0.943), 'U': np.float32(1.686), 'V': np.float32(1.584)}
+[gfs] ep 15 loss 0.1574 (12s) | val 0.3435 {'RH': np.float32(9.924), 'T': np.float32(0.978), 'U': np.float32(1.686), 'V': np.float32(1.588)}
+[gfs] ep 16 loss 0.1511 (12s) | val 0.3672 {'RH': np.float32(9.269), 'T': np.float32(0.937), 'U': np.float32(1.638), 'V': np.float32(1.558)}
+[gfs] ep 17 loss 0.1434 (12s) | val 0.3508 {'RH': np.float32(10.384), 'T': np.float32(0.928), 'U': np.float32(1.646), 'V': np.float32(1.562)}
+[gfs] ep 18 loss 0.1362 (12s) | val 0.3619 {'RH': np.float32(9.674), 'T': np.float32(0.931), 'U': np.float32(1.642), 'V': np.float32(1.556)}
+[gfs] ep 19 loss 0.1304 (12s) | val 0.3620 {'RH': np.float32(9.76), 'T': np.float32(0.925), 'U': np.float32(1.651), 'V': np.float32(1.543)}
+[gfs] ep 20 loss 0.1235 (12s) | val 0.3599 {'RH': np.float32(9.595), 'T': np.float32(0.926), 'U': np.float32(1.658), 'V': np.float32(1.572)}
+[gfs] ep 21 loss 0.1179 (12s) | val 0.3586 {'RH': np.float32(9.666), 'T': np.float32(0.926), 'U': np.float32(1.658), 'V': np.float32(1.574)}
+[gfs] ep 22 loss 0.1135 (12s) | val 0.3521 {'RH': np.float32(9.804), 'T': np.float32(0.948), 'U': np.float32(1.667), 'V': np.float32(1.579)}
+[gfs] ep 23 loss 0.1101 (12s) | val 0.3545 {'RH': np.float32(9.794), 'T': np.float32(0.927), 'U': np.float32(1.664), 'V': np.float32(1.585)}
+[gfs] ep 24 loss 0.1081 (12s) | val 0.3542 {'RH': np.float32(9.864), 'T': np.float32(0.924), 'U': np.float32(1.664), 'V': np.float32(1.582)}
+[gfs] ep 25 loss 0.1072 (12s) | val 0.3542 {'RH': np.float32(9.827), 'T': np.float32(0.926), 'U': np.float32(1.666), 'V': np.float32(1.583)}
+>>> gfs: mejor val 0.3672 en la época 16
+[clim] ep 01 loss 0.8040 (12s) | val 0.1878 {'RH': np.float32(11.589), 'T': np.float32(1.511), 'U': np.float32(1.993), 'V': np.float32(1.83)}
+[clim] ep 02 loss 0.6369 (12s) | val 0.2171 {'RH': np.float32(12.465), 'T': np.float32(1.271), 'U': np.float32(1.918), 'V': np.float32(1.8)}
+[clim] ep 03 loss 0.5979 (12s) | val 0.2351 {'RH': np.float32(10.406), 'T': np.float32(1.472), 'U': np.float32(1.867), 'V': np.float32(1.742)}
+[clim] ep 04 loss 0.5920 (12s) | val 0.2525 {'RH': np.float32(10.203), 'T': np.float32(1.259), 'U': np.float32(1.916), 'V': np.float32(1.794)}
+[clim] ep 05 loss 0.5815 (12s) | val 0.2669 {'RH': np.float32(10.2), 'T': np.float32(1.236), 'U': np.float32(1.867), 'V': np.float32(1.746)}
+[clim] ep 06 loss 0.5574 (12s) | val 0.2717 {'RH': np.float32(11.137), 'T': np.float32(1.21), 'U': np.float32(1.804), 'V': np.float32(1.682)}
+[clim] ep 07 loss 0.5247 (12s) | val 0.2904 {'RH': np.float32(10.642), 'T': np.float32(1.154), 'U': np.float32(1.783), 'V': np.float32(1.666)}
+[clim] ep 08 loss 0.4994 (12s) | val 0.3127 {'RH': np.float32(9.55), 'T': np.float32(1.142), 'U': np.float32(1.775), 'V': np.float32(1.634)}
+[clim] ep 09 loss 0.4793 (13s) | val 0.3091 {'RH': np.float32(11.027), 'T': np.float32(1.023), 'U': np.float32(1.732), 'V': np.float32(1.647)}
+[clim] ep 10 loss 0.4680 (13s) | val 0.3096 {'RH': np.float32(10.745), 'T': np.float32(1.103), 'U': np.float32(1.711), 'V': np.float32(1.615)}
+[clim] ep 11 loss 0.4424 (12s) | val 0.3200 {'RH': np.float32(10.28), 'T': np.float32(1.054), 'U': np.float32(1.735), 'V': np.float32(1.614)}
+[clim] ep 12 loss 0.4308 (12s) | val 0.3212 {'RH': np.float32(10.242), 'T': np.float32(1.056), 'U': np.float32(1.72), 'V': np.float32(1.62)}
+[clim] ep 13 loss 0.4088 (12s) | val 0.3430 {'RH': np.float32(9.607), 'T': np.float32(1.004), 'U': np.float32(1.696), 'V': np.float32(1.594)}
+[clim] ep 14 loss 0.3943 (12s) | val 0.3296 {'RH': np.float32(9.854), 'T': np.float32(1.083), 'U': np.float32(1.711), 'V': np.float32(1.581)}
+[clim] ep 15 loss 0.3753 (12s) | val 0.3297 {'RH': np.float32(9.818), 'T': np.float32(1.058), 'U': np.float32(1.722), 'V': np.float32(1.599)}
+[clim] ep 16 loss 0.3609 (13s) | val 0.3516 {'RH': np.float32(9.488), 'T': np.float32(0.981), 'U': np.float32(1.679), 'V': np.float32(1.576)}
+[clim] ep 17 loss 0.3453 (13s) | val 0.3436 {'RH': np.float32(9.87), 'T': np.float32(0.99), 'U': np.float32(1.69), 'V': np.float32(1.578)}
+[clim] ep 18 loss 0.3293 (13s) | val 0.3453 {'RH': np.float32(9.758), 'T': np.float32(0.988), 'U': np.float32(1.696), 'V': np.float32(1.574)}
+[clim] ep 19 loss 0.3153 (12s) | val 0.3487 {'RH': np.float32(9.559), 'T': np.float32(0.999), 'U': np.float32(1.683), 'V': np.float32(1.57)}
+[clim] ep 20 loss 0.3018 (13s) | val 0.3459 {'RH': np.float32(9.639), 'T': np.float32(0.988), 'U': np.float32(1.693), 'V': np.float32(1.585)}
+[clim] ep 21 loss 0.2899 (13s) | val 0.3458 {'RH': np.float32(9.476), 'T': np.float32(0.995), 'U': np.float32(1.693), 'V': np.float32(1.597)}
+[clim] ep 22 loss 0.2805 (13s) | val 0.3424 {'RH': np.float32(9.64), 'T': np.float32(1.011), 'U': np.float32(1.696), 'V': np.float32(1.588)}
+[clim] ep 23 loss 0.2741 (12s) | val 0.3455 {'RH': np.float32(9.629), 'T': np.float32(0.976), 'U': np.float32(1.696), 'V': np.float32(1.598)}
+[clim] ep 24 loss 0.2702 (12s) | val 0.3440 {'RH': np.float32(9.677), 'T': np.float32(0.985), 'U': np.float32(1.697), 'V': np.float32(1.595)}
+[clim] ep 25 loss 0.2684 (12s) | val 0.3441 {'RH': np.float32(9.664), 'T': np.float32(0.986), 'U': np.float32(1.698), 'V': np.float32(1.594)}
+>>> clim: mejor val 0.3516 en la época 16
+Referencia elegida: gfs | épocas: 16 | {'gfs': (np.float32(0.3672452), 16), 'clim': (np.float32(0.35163933), 16)}
+[gfs] ep 01 loss 0.4824 (14s)
+[gfs] ep 02 loss 0.3026 (14s)
+[gfs] ep 03 loss 0.2850 (14s)
+[gfs] ep 04 loss 0.2704 (16s)
+[gfs] ep 05 loss 0.2447 (15s)
+[gfs] ep 06 loss 0.2210 (14s)
+[gfs] ep 07 loss 0.2122 (14s)
+[gfs] ep 08 loss 0.1945 (14s)
+[gfs] ep 09 loss 0.1846 (14s)
+[gfs] ep 10 loss 0.1749 (14s)
+[gfs] ep 11 loss 0.1642 (14s)
+[gfs] ep 12 loss 0.1552 (15s)
+[gfs] ep 13 loss 0.1461 (14s)
+[gfs] ep 14 loss 0.1393 (14s)
+[gfs] ep 15 loss 0.1341 (14s)
+[gfs] ep 16 loss 0.1313 (14s)
+[gfs] ep 01 loss 0.4593 (14s)
+[gfs] ep 02 loss 0.2988 (14s)
+[gfs] ep 03 loss 0.2845 (14s)
+[gfs] ep 04 loss 0.2652 (14s)
+[gfs] ep 05 loss 0.2432 (14s)
+[gfs] ep 06 loss 0.2261 (14s)
+[gfs] ep 07 loss 0.2088 (14s)
+[gfs] ep 08 loss 0.1960 (14s)
+[gfs] ep 09 loss 0.1854 (14s)
+[gfs] ep 10 loss 0.1731 (14s)
+[gfs] ep 11 loss 0.1645 (14s)
+[gfs] ep 12 loss 0.1546 (14s)
+[gfs] ep 13 loss 0.1464 (14s)
+[gfs] ep 14 loss 0.1395 (14s)
+[gfs] ep 15 loss 0.1337 (14s)
+[gfs] ep 16 loss 0.1311 (14s)
+[gfs] ep 01 loss 0.4758 (14s)
+[gfs] ep 02 loss 0.3033 (14s)
+[gfs] ep 03 loss 0.2858 (14s)
+[gfs] ep 04 loss 0.2743 (14s)
+[gfs] ep 05 loss 0.2478 (14s)
+[gfs] ep 06 loss 0.2252 (14s)
+[gfs] ep 07 loss 0.2088 (14s)
+[gfs] ep 08 loss 0.1958 (14s)
+[gfs] ep 09 loss 0.1903 (14s)
+[gfs] ep 10 loss 0.1779 (15s)
+[gfs] ep 11 loss 0.1669 (14s)
+[gfs] ep 12 loss 0.1574 (14s)
+[gfs] ep 13 loss 0.1494 (14s)
+[gfs] ep 14 loss 0.1419 (14s)
+[gfs] ep 15 loss 0.1366 (14s)
+[gfs] ep 16 loss 0.1339 (14s)
+Modelo final · referencia: gfs | épocas: 16 | semillas: [0, 1, 2] | ancho: 48
+submission.csv listo: (646800, 5)

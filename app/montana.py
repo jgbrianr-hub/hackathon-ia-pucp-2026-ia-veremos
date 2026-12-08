@@ -128,14 +128,17 @@ def serie_punto(Y, times, static, lat, lon):
 
 
 def mejor_ventana(filas, horas=6, desde=2, hasta=18):
-    """Busca el bloque de `horas` horas seguidas, de día (hora de Lima entre `desde` y `hasta`),
-    con menor riesgo acumulado. Devuelve (inicio, fin, puntaje) o None."""
+    """Busca el bloque de menor riesgo entre `desde` y `hasta` (hora de Lima).
+
+    Cada fila cubre la hora que empieza en su timestamp.
+    Devuelve (inicio, fin, puntaje, bloque) o None.
+    """
     mejor = None
     for a in range(len(filas)):
         bloque = filas[a:a + horas]
         if len(bloque) < horas:
             break
-        if any(not (desde <= f["hora_lima"].hour <= hasta) for f in bloque):
+        if any(not (desde <= f["hora_lima"].hour < hasta) for f in bloque):
             continue
         if any((bloque[k + 1]["hora_lima"] - bloque[k]["hora_lima"]) != timedelta(hours=1)
                for k in range(len(bloque) - 1)):
@@ -143,7 +146,8 @@ def mejor_ventana(filas, horas=6, desde=2, hasta=18):
         p = sum(f["riesgo"] for f in bloque) * 100 + sum(f["viento_kmh"] for f in bloque) / horas \
             - sum(f["ST"] for f in bloque) / horas
         if mejor is None or p < mejor[2]:
-            mejor = (bloque[0]["hora_lima"], bloque[-1]["hora_lima"], p, bloque)
+            fin = bloque[-1]["hora_lima"] + timedelta(hours=1)
+            mejor = (bloque[0]["hora_lima"], fin, p, bloque)
     return mejor
 
 

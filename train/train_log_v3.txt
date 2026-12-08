@@ -1,0 +1,146 @@
+Dispositivo: NVIDIA GeForce GTX 1650 | precisión mixta: False | ancho: 48
+[k3_w48] ep 01 loss 0.4985 (14s) | val 0.1550 {'RH': np.float32(12.317), 'T': np.float32(1.474), 'U': np.float32(2.115), 'V': np.float32(1.933)}
+[k3_w48] ep 02 loss 0.3133 (13s) | val 0.2349 {'RH': np.float32(10.916), 'T': np.float32(1.324), 'U': np.float32(1.919), 'V': np.float32(1.785)}
+[k3_w48] ep 03 loss 0.2788 (13s) | val 0.2372 {'RH': np.float32(11.573), 'T': np.float32(1.236), 'U': np.float32(1.94), 'V': np.float32(1.759)}
+[k3_w48] ep 04 loss 0.2730 (13s) | val 0.2343 {'RH': np.float32(11.11), 'T': np.float32(1.233), 'U': np.float32(2.003), 'V': np.float32(1.784)}
+[k3_w48] ep 05 loss 0.2665 (13s) | val 0.2462 {'RH': np.float32(10.886), 'T': np.float32(1.199), 'U': np.float32(1.971), 'V': np.float32(1.776)}
+[k3_w48] ep 06 loss 0.2497 (13s) | val 0.2816 {'RH': np.float32(10.283), 'T': np.float32(1.21), 'U': np.float32(1.78), 'V': np.float32(1.723)}
+[k3_w48] ep 07 loss 0.2312 (13s) | val 0.2841 {'RH': np.float32(11.466), 'T': np.float32(1.161), 'U': np.float32(1.749), 'V': np.float32(1.644)}
+[k3_w48] ep 08 loss 0.2172 (13s) | val 0.3261 {'RH': np.float32(10.567), 'T': np.float32(1.014), 'U': np.float32(1.711), 'V': np.float32(1.593)}
+[k3_w48] ep 09 loss 0.2052 (13s) | val 0.3198 {'RH': np.float32(10.916), 'T': np.float32(0.981), 'U': np.float32(1.717), 'V': np.float32(1.63)}
+[k3_w48] ep 10 loss 0.1960 (13s) | val 0.3398 {'RH': np.float32(10.558), 'T': np.float32(0.968), 'U': np.float32(1.662), 'V': np.float32(1.575)}
+[k3_w48] ep 11 loss 0.1904 (13s) | val 0.3186 {'RH': np.float32(10.622), 'T': np.float32(1.018), 'U': np.float32(1.722), 'V': np.float32(1.633)}
+[k3_w48] ep 12 loss 0.1797 (13s) | val 0.3472 {'RH': np.float32(10.111), 'T': np.float32(0.945), 'U': np.float32(1.657), 'V': np.float32(1.595)}
+[k3_w48] ep 13 loss 0.1711 (13s) | val 0.3612 {'RH': np.float32(9.294), 'T': np.float32(0.937), 'U': np.float32(1.657), 'V': np.float32(1.585)}
+[k3_w48] ep 14 loss 0.1640 (14s) | val 0.3505 {'RH': np.float32(9.896), 'T': np.float32(0.932), 'U': np.float32(1.684), 'V': np.float32(1.582)}
+[k3_w48] ep 15 loss 0.1576 (15s) | val 0.3424 {'RH': np.float32(10.143), 'T': np.float32(0.968), 'U': np.float32(1.685), 'V': np.float32(1.581)}
+[k3_w48] ep 16 loss 0.1504 (13s) | val 0.3616 {'RH': np.float32(9.66), 'T': np.float32(0.931), 'U': np.float32(1.636), 'V': np.float32(1.565)}
+[k3_w48] ep 17 loss 0.1433 (13s) | val 0.3527 {'RH': np.float32(10.24), 'T': np.float32(0.923), 'U': np.float32(1.652), 'V': np.float32(1.563)}
+[k3_w48] ep 18 loss 0.1365 (13s) | val 0.3587 {'RH': np.float32(9.738), 'T': np.float32(0.935), 'U': np.float32(1.645), 'V': np.float32(1.566)}
+[k3_w48] ep 19 loss 0.1305 (13s) | val 0.3632 {'RH': np.float32(9.646), 'T': np.float32(0.919), 'U': np.float32(1.655), 'V': np.float32(1.55)}
+[k3_w48] ep 20 loss 0.1236 (13s) | val 0.3594 {'RH': np.float32(9.716), 'T': np.float32(0.922), 'U': np.float32(1.652), 'V': np.float32(1.57)}
+[k3_w48] ep 21 loss 0.1181 (13s) | val 0.3541 {'RH': np.float32(9.785), 'T': np.float32(0.925), 'U': np.float32(1.67), 'V': np.float32(1.585)}
+[k3_w48] ep 22 loss 0.1137 (13s) | val 0.3515 {'RH': np.float32(9.813), 'T': np.float32(0.944), 'U': np.float32(1.673), 'V': np.float32(1.582)}
+[k3_w48] ep 23 loss 0.1104 (13s) | val 0.3539 {'RH': np.float32(9.842), 'T': np.float32(0.923), 'U': np.float32(1.667), 'V': np.float32(1.586)}
+[k3_w48] ep 24 loss 0.1084 (13s) | val 0.3526 {'RH': np.float32(9.921), 'T': np.float32(0.919), 'U': np.float32(1.67), 'V': np.float32(1.588)}
+[k3_w48] ep 25 loss 0.1075 (13s) | val 0.3526 {'RH': np.float32(9.882), 'T': np.float32(0.921), 'U': np.float32(1.671), 'V': np.float32(1.589)}
+>>> k3_w48: mejor val 0.3632 en la época 19
+[k5_w48] ep 01 loss 0.5579 (14s) | val 0.1336 {'RH': np.float32(12.226), 'T': np.float32(1.556), 'U': np.float32(2.136), 'V': np.float32(2.013)}
+[k5_w48] ep 02 loss 0.3316 (14s) | val 0.2199 {'RH': np.float32(11.559), 'T': np.float32(1.305), 'U': np.float32(1.942), 'V': np.float32(1.827)}
+[k5_w48] ep 03 loss 0.2871 (13s) | val 0.2243 {'RH': np.float32(11.884), 'T': np.float32(1.252), 'U': np.float32(1.936), 'V': np.float32(1.812)}
+[k5_w48] ep 04 loss 0.2783 (14s) | val 0.2333 {'RH': np.float32(11.224), 'T': np.float32(1.258), 'U': np.float32(1.96), 'V': np.float32(1.791)}
+[k5_w48] ep 05 loss 0.2654 (14s) | val 0.2545 {'RH': np.float32(11.418), 'T': np.float32(1.177), 'U': np.float32(1.885), 'V': np.float32(1.746)}
+[k5_w48] ep 06 loss 0.2494 (14s) | val 0.2756 {'RH': np.float32(10.458), 'T': np.float32(1.214), 'U': np.float32(1.784), 'V': np.float32(1.742)}
+[k5_w48] ep 07 loss 0.2336 (13s) | val 0.3125 {'RH': np.float32(9.995), 'T': np.float32(1.134), 'U': np.float32(1.74), 'V': np.float32(1.623)}
+[k5_w48] ep 08 loss 0.2179 (13s) | val 0.3190 {'RH': np.float32(10.856), 'T': np.float32(0.987), 'U': np.float32(1.725), 'V': np.float32(1.63)}
+[k5_w48] ep 09 loss 0.2060 (13s) | val 0.3101 {'RH': np.float32(11.15), 'T': np.float32(1.008), 'U': np.float32(1.721), 'V': np.float32(1.649)}
+[k5_w48] ep 10 loss 0.1967 (13s) | val 0.3316 {'RH': np.float32(10.447), 'T': np.float32(1.009), 'U': np.float32(1.684), 'V': np.float32(1.592)}
+[k5_w48] ep 11 loss 0.1914 (13s) | val 0.3392 {'RH': np.float32(9.775), 'T': np.float32(0.99), 'U': np.float32(1.709), 'V': np.float32(1.606)}
+[k5_w48] ep 12 loss 0.1772 (13s) | val 0.3502 {'RH': np.float32(9.556), 'T': np.float32(0.976), 'U': np.float32(1.672), 'V': np.float32(1.591)}
+[k5_w48] ep 13 loss 0.1679 (13s) | val 0.3589 {'RH': np.float32(9.54), 'T': np.float32(0.936), 'U': np.float32(1.667), 'V': np.float32(1.568)}
+[k5_w48] ep 14 loss 0.1608 (13s) | val 0.3460 {'RH': np.float32(10.016), 'T': np.float32(0.95), 'U': np.float32(1.686), 'V': np.float32(1.584)}
+[k5_w48] ep 15 loss 0.1531 (13s) | val 0.3435 {'RH': np.float32(10.441), 'T': np.float32(0.94), 'U': np.float32(1.668), 'V': np.float32(1.581)}
+[k5_w48] ep 16 loss 0.1469 (13s) | val 0.3640 {'RH': np.float32(9.452), 'T': np.float32(0.921), 'U': np.float32(1.647), 'V': np.float32(1.569)}
+[k5_w48] ep 17 loss 0.1397 (13s) | val 0.3544 {'RH': np.float32(9.985), 'T': np.float32(0.921), 'U': np.float32(1.662), 'V': np.float32(1.571)}
+[k5_w48] ep 18 loss 0.1321 (13s) | val 0.3585 {'RH': np.float32(9.481), 'T': np.float32(0.928), 'U': np.float32(1.671), 'V': np.float32(1.583)}
+[k5_w48] ep 19 loss 0.1257 (13s) | val 0.3593 {'RH': np.float32(9.759), 'T': np.float32(0.91), 'U': np.float32(1.666), 'V': np.float32(1.566)}
+[k5_w48] ep 20 loss 0.1191 (13s) | val 0.3580 {'RH': np.float32(9.645), 'T': np.float32(0.922), 'U': np.float32(1.656), 'V': np.float32(1.586)}
+[k5_w48] ep 21 loss 0.1138 (14s) | val 0.3538 {'RH': np.float32(9.611), 'T': np.float32(0.925), 'U': np.float32(1.675), 'V': np.float32(1.602)}
+[k5_w48] ep 22 loss 0.1098 (14s) | val 0.3532 {'RH': np.float32(9.574), 'T': np.float32(0.933), 'U': np.float32(1.679), 'V': np.float32(1.601)}
+[k5_w48] ep 23 loss 0.1065 (13s) | val 0.3536 {'RH': np.float32(9.584), 'T': np.float32(0.92), 'U': np.float32(1.679), 'V': np.float32(1.609)}
+[k5_w48] ep 24 loss 0.1046 (14s) | val 0.3518 {'RH': np.float32(9.722), 'T': np.float32(0.919), 'U': np.float32(1.682), 'V': np.float32(1.606)}
+[k5_w48] ep 25 loss 0.1037 (14s) | val 0.3519 {'RH': np.float32(9.699), 'T': np.float32(0.918), 'U': np.float32(1.684), 'V': np.float32(1.607)}
+>>> k5_w48: mejor val 0.3640 en la época 16
+[k5_w64] ep 01 loss 0.4895 (9s) | val 0.1736 {'RH': np.float32(11.827), 'T': np.float32(1.443), 'U': np.float32(2.072), 'V': np.float32(1.911)}
+[k5_w64] ep 02 loss 0.3038 (9s) | val 0.2198 {'RH': np.float32(11.936), 'T': np.float32(1.277), 'U': np.float32(1.911), 'V': np.float32(1.839)}
+[k5_w64] ep 03 loss 0.2770 (9s) | val 0.2118 {'RH': np.float32(12.559), 'T': np.float32(1.326), 'U': np.float32(1.931), 'V': np.float32(1.766)}
+[k5_w64] ep 04 loss 0.2755 (10s) | val 0.2023 {'RH': np.float32(11.691), 'T': np.float32(1.337), 'U': np.float32(2.024), 'V': np.float32(1.847)}
+[k5_w64] ep 05 loss 0.2594 (10s) | val 0.2563 {'RH': np.float32(11.909), 'T': np.float32(1.185), 'U': np.float32(1.845), 'V': np.float32(1.704)}
+[k5_w64] ep 06 loss 0.2462 (9s) | val 0.2823 {'RH': np.float32(10.258), 'T': np.float32(1.229), 'U': np.float32(1.797), 'V': np.float32(1.687)}
+[k5_w64] ep 07 loss 0.2293 (10s) | val 0.2854 {'RH': np.float32(11.132), 'T': np.float32(1.166), 'U': np.float32(1.767), 'V': np.float32(1.651)}
+[k5_w64] ep 08 loss 0.2129 (10s) | val 0.3246 {'RH': np.float32(10.463), 'T': np.float32(1.006), 'U': np.float32(1.716), 'V': np.float32(1.621)}
+[k5_w64] ep 09 loss 0.2054 (9s) | val 0.3068 {'RH': np.float32(11.171), 'T': np.float32(1.015), 'U': np.float32(1.728), 'V': np.float32(1.659)}
+[k5_w64] ep 10 loss 0.1954 (9s) | val 0.3390 {'RH': np.float32(10.42), 'T': np.float32(0.974), 'U': np.float32(1.686), 'V': np.float32(1.57)}
+[k5_w64] ep 11 loss 0.1844 (9s) | val 0.3367 {'RH': np.float32(9.968), 'T': np.float32(0.987), 'U': np.float32(1.725), 'V': np.float32(1.594)}
+[k5_w64] ep 12 loss 0.1748 (9s) | val 0.3474 {'RH': np.float32(9.952), 'T': np.float32(0.937), 'U': np.float32(1.673), 'V': np.float32(1.605)}
+[k5_w64] ep 13 loss 0.1656 (9s) | val 0.3584 {'RH': np.float32(9.529), 'T': np.float32(0.929), 'U': np.float32(1.671), 'V': np.float32(1.577)}
+[k5_w64] ep 14 loss 0.1587 (9s) | val 0.3617 {'RH': np.float32(9.87), 'T': np.float32(0.91), 'U': np.float32(1.655), 'V': np.float32(1.544)}
+[k5_w64] ep 15 loss 0.1502 (9s) | val 0.3562 {'RH': np.float32(9.763), 'T': np.float32(0.934), 'U': np.float32(1.67), 'V': np.float32(1.563)}
+[k5_w64] ep 16 loss 0.1445 (9s) | val 0.3676 {'RH': np.float32(9.695), 'T': np.float32(0.903), 'U': np.float32(1.633), 'V': np.float32(1.544)}
+[k5_w64] ep 17 loss 0.1360 (10s) | val 0.3618 {'RH': np.float32(9.621), 'T': np.float32(0.915), 'U': np.float32(1.651), 'V': np.float32(1.57)}
+[k5_w64] ep 18 loss 0.1280 (9s) | val 0.3632 {'RH': np.float32(9.447), 'T': np.float32(0.915), 'U': np.float32(1.666), 'V': np.float32(1.566)}
+[k5_w64] ep 19 loss 0.1213 (9s) | val 0.3658 {'RH': np.float32(9.619), 'T': np.float32(0.901), 'U': np.float32(1.649), 'V': np.float32(1.555)}
+[k5_w64] ep 20 loss 0.1142 (9s) | val 0.3642 {'RH': np.float32(9.541), 'T': np.float32(0.903), 'U': np.float32(1.656), 'V': np.float32(1.569)}
+[k5_w64] ep 21 loss 0.1083 (10s) | val 0.3620 {'RH': np.float32(9.447), 'T': np.float32(0.911), 'U': np.float32(1.664), 'V': np.float32(1.581)}
+[k5_w64] ep 22 loss 0.1038 (10s) | val 0.3581 {'RH': np.float32(9.566), 'T': np.float32(0.923), 'U': np.float32(1.669), 'V': np.float32(1.582)}
+[k5_w64] ep 23 loss 0.1002 (9s) | val 0.3595 {'RH': np.float32(9.516), 'T': np.float32(0.906), 'U': np.float32(1.671), 'V': np.float32(1.592)}
+[k5_w64] ep 24 loss 0.0981 (10s) | val 0.3579 {'RH': np.float32(9.645), 'T': np.float32(0.904), 'U': np.float32(1.671), 'V': np.float32(1.591)}
+[k5_w64] ep 25 loss 0.0971 (10s) | val 0.3575 {'RH': np.float32(9.628), 'T': np.float32(0.905), 'U': np.float32(1.674), 'V': np.float32(1.593)}
+>>> k5_w64: mejor val 0.3676 en la época 16
+Ganador: k5_w64 | mejora sobre el control: +0.0044 | {'k3_w48': (0.3631967306137085, 19, 3, 48), 'k5_w48': (0.3640025854110718, 16, 5, 48), 'k5_w64': (0.367587685585022, 16, 5, 64)}
+[final_k5_w64_s0] ep 01 loss 0.4696 (11s)
+[final_k5_w64_s0] ep 02 loss 0.2964 (11s)
+[final_k5_w64_s0] ep 03 loss 0.2818 (11s)
+[final_k5_w64_s0] ep 04 loss 0.2651 (11s)
+[final_k5_w64_s0] ep 05 loss 0.2428 (11s)
+[final_k5_w64_s0] ep 06 loss 0.2184 (11s)
+[final_k5_w64_s0] ep 07 loss 0.2054 (11s)
+[final_k5_w64_s0] ep 08 loss 0.1896 (11s)
+[final_k5_w64_s0] ep 09 loss 0.1783 (11s)
+[final_k5_w64_s0] ep 10 loss 0.1676 (11s)
+[final_k5_w64_s0] ep 11 loss 0.1576 (11s)
+[final_k5_w64_s0] ep 12 loss 0.1484 (11s)
+[final_k5_w64_s0] ep 13 loss 0.1381 (11s)
+[final_k5_w64_s0] ep 14 loss 0.1304 (11s)
+[final_k5_w64_s0] ep 15 loss 0.1247 (11s)
+[final_k5_w64_s0] ep 16 loss 0.1218 (11s)
+[final_k5_w64_s1] ep 01 loss 0.4541 (11s)
+[final_k5_w64_s1] ep 02 loss 0.2969 (11s)
+[final_k5_w64_s1] ep 03 loss 0.2805 (11s)
+[final_k5_w64_s1] ep 04 loss 0.2620 (11s)
+[final_k5_w64_s1] ep 05 loss 0.2385 (11s)
+[final_k5_w64_s1] ep 06 loss 0.2232 (11s)
+[final_k5_w64_s1] ep 07 loss 0.2055 (11s)
+[final_k5_w64_s1] ep 08 loss 0.1916 (11s)
+[final_k5_w64_s1] ep 09 loss 0.1794 (11s)
+[final_k5_w64_s1] ep 10 loss 0.1659 (11s)
+[final_k5_w64_s1] ep 11 loss 0.1568 (11s)
+[final_k5_w64_s1] ep 12 loss 0.1465 (11s)
+[final_k5_w64_s1] ep 13 loss 0.1378 (11s)
+[final_k5_w64_s1] ep 14 loss 0.1303 (11s)
+[final_k5_w64_s1] ep 15 loss 0.1244 (11s)
+[final_k5_w64_s1] ep 16 loss 0.1218 (11s)
+[final_k5_w64_s2] ep 01 loss 0.4523 (11s)
+[final_k5_w64_s2] ep 02 loss 0.2974 (11s)
+[final_k5_w64_s2] ep 03 loss 0.2865 (11s)
+[final_k5_w64_s2] ep 04 loss 0.2675 (11s)
+[final_k5_w64_s2] ep 05 loss 0.2368 (11s)
+[final_k5_w64_s2] ep 06 loss 0.2155 (11s)
+[final_k5_w64_s2] ep 07 loss 0.2052 (11s)
+[final_k5_w64_s2] ep 08 loss 0.1920 (11s)
+[final_k5_w64_s2] ep 09 loss 0.1847 (11s)
+[final_k5_w64_s2] ep 10 loss 0.1697 (11s)
+[final_k5_w64_s2] ep 11 loss 0.1588 (11s)
+[final_k5_w64_s2] ep 12 loss 0.1484 (11s)
+[final_k5_w64_s2] ep 13 loss 0.1397 (11s)
+[final_k5_w64_s2] ep 14 loss 0.1316 (11s)
+[final_k5_w64_s2] ep 15 loss 0.1258 (11s)
+[final_k5_w64_s2] ep 16 loss 0.1229 (11s)
+[final_k5_w64_s3] ep 01 loss 0.4629 (11s)
+[final_k5_w64_s3] ep 02 loss 0.3050 (11s)
+[final_k5_w64_s3] ep 03 loss 0.2875 (11s)
+[final_k5_w64_s3] ep 04 loss 0.2678 (11s)
+[final_k5_w64_s3] ep 05 loss 0.2390 (11s)
+[final_k5_w64_s3] ep 06 loss 0.2204 (11s)
+[final_k5_w64_s3] ep 07 loss 0.2088 (11s)
+[final_k5_w64_s3] ep 08 loss 0.1901 (11s)
+[final_k5_w64_s3] ep 09 loss 0.1820 (11s)
+[final_k5_w64_s3] ep 10 loss 0.1676 (11s)
+[final_k5_w64_s3] ep 11 loss 0.1563 (11s)
+[final_k5_w64_s3] ep 12 loss 0.1463 (11s)
+[final_k5_w64_s3] ep 13 loss 0.1371 (11s)
+[final_k5_w64_s3] ep 14 loss 0.1295 (11s)
+[final_k5_w64_s3] ep 15 loss 0.1240 (11s)
+[final_k5_w64_s3] ep 16 loss 0.1212 (11s)
+Modelo final: k5_w64 | épocas: 16 | semillas: [0, 1, 2, 3]
+submission_v3.csv listo: (646800, 5)

@@ -1,0 +1,23 @@
+Dispositivo: NVIDIA GeForce GTX 1650 | precisión mixta: False | ancho: 48
+[diag_k5_w64_s0] ep 01 loss 0.4852 (10s) | val 0.2840 {'RH': np.float32(11.68), 'T': np.float32(1.453), 'U': np.float32(2.092), 'V': np.float32(1.918)}
+[diag_k5_w64_s0] ep 02 loss 0.3043 (9s) | val 0.3457 {'RH': np.float32(10.961), 'T': np.float32(1.251), 'U': np.float32(1.927), 'V': np.float32(1.794)}
+[diag_k5_w64_s0] ep 03 loss 0.2916 (9s) | val 0.3179 {'RH': np.float32(12.496), 'T': np.float32(1.37), 'U': np.float32(1.913), 'V': np.float32(1.791)}
+[diag_k5_w64_s0] ep 04 loss 0.2753 (9s) | val 0.3482 {'RH': np.float32(11.418), 'T': np.float32(1.272), 'U': np.float32(1.905), 'V': np.float32(1.731)}
+[diag_k5_w64_s0] ep 05 loss 0.2519 (9s) | val 0.3775 {'RH': np.float32(11.248), 'T': np.float32(1.103), 'U': np.float32(1.845), 'V': np.float32(1.719)}
+[diag_k5_w64_s0] ep 06 loss 0.2289 (9s) | val 0.4015 {'RH': np.float32(10.11), 'T': np.float32(1.148), 'U': np.float32(1.734), 'V': np.float32(1.653)}
+[diag_k5_w64_s0] ep 07 loss 0.2133 (10s) | val 0.4137 {'RH': np.float32(10.344), 'T': np.float32(1.052), 'U': np.float32(1.737), 'V': np.float32(1.626)}
+[diag_k5_w64_s0] ep 08 loss 0.1988 (9s) | val 0.4275 {'RH': np.float32(10.329), 'T': np.float32(0.972), 'U': np.float32(1.719), 'V': np.float32(1.607)}
+[diag_k5_w64_s0] ep 09 loss 0.1880 (9s) | val 0.4420 {'RH': np.float32(10.367), 'T': np.float32(0.923), 'U': np.float32(1.665), 'V': np.float32(1.575)}
+[diag_k5_w64_s0] ep 10 loss 0.1756 (9s) | val 0.4323 {'RH': np.float32(10.946), 'T': np.float32(0.974), 'U': np.float32(1.65), 'V': np.float32(1.568)}
+[diag_k5_w64_s0] ep 11 loss 0.1643 (9s) | val 0.4466 {'RH': np.float32(10.163), 'T': np.float32(0.928), 'U': np.float32(1.651), 'V': np.float32(1.56)}
+[diag_k5_w64_s0] ep 12 loss 0.1544 (10s) | val 0.4512 {'RH': np.float32(10.055), 'T': np.float32(0.921), 'U': np.float32(1.638), 'V': np.float32(1.548)}
+[diag_k5_w64_s0] ep 13 loss 0.1453 (9s) | val 0.4545 {'RH': np.float32(9.879), 'T': np.float32(0.923), 'U': np.float32(1.629), 'V': np.float32(1.539)}
+[diag_k5_w64_s0] ep 14 loss 0.1380 (10s) | val 0.4568 {'RH': np.float32(9.754), 'T': np.float32(0.906), 'U': np.float32(1.628), 'V': np.float32(1.548)}
+[diag_k5_w64_s0] ep 15 loss 0.1322 (10s) | val 0.4547 {'RH': np.float32(9.825), 'T': np.float32(0.917), 'U': np.float32(1.63), 'V': np.float32(1.547)}
+[diag_k5_w64_s0] ep 16 loss 0.1295 (10s) | val 0.4536 {'RH': np.float32(9.961), 'T': np.float32(0.914), 'U': np.float32(1.63), 'V': np.float32(1.548)}
+Entrenamiento listo en 2.7 min | score val final 0.4536
+modelo        RMSE {'RH': np.float32(9.957), 'T': np.float32(0.914), 'U': np.float32(1.63), 'V': np.float32(1.548)} | score 0.4537
+gfs_corr      RMSE {'RH': np.float32(15.439), 'T': np.float32(3.585), 'U': np.float32(2.553), 'V': np.float32(2.656)} | score -0.1426
+gfs_bilineal  RMSE {'RH': np.float32(15.439), 'T': np.float32(3.759), 'U': np.float32(2.553), 'V': np.float32(2.656)} | score -0.1637
+clim          RMSE {'RH': np.float32(17.177), 'T': np.float32(2.01), 'U': np.float32(2.261), 'V': np.float32(1.946)} | score 0.1433
+Diagnóstico guardado en diagnostico/
