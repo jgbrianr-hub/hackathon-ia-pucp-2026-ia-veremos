@@ -71,7 +71,13 @@ Segundo producto, en [`web/`](web/): una web responsive (celular y escritorio) p
 - **¿Se puede cultivar?** Papa, maíz, quinua, haba, cebada y kiwicha: apto / con riesgo / no apto por celda, con el motivo.
 - **Alertas urgentes** de helada o viento fuerte (hoy y mañana), en la página y como notificación del navegador; cada usuario puede guardar "mi parcela".
 
-Usa datos de demostración (jul–ago 2024, agregados diarios de nuestras predicciones, no la data oficial). Es una app Next.js independiente de la de Streamlit:
+Se conecta en vivo a nuestro modelo: `app/exportar_agroclima.py` descarga el GFS de hoy (Open-Meteo), lo lleva a 3 km con nuestra U-Net y escribe `web/public/data/forecast.json` con el resumen diario de los próximos días (mismo formato). Desde la raíz del repo:
+
+```bash
+python app/exportar_agroclima.py --salida web/public/data/forecast.json
+```
+
+Es una app Next.js independiente de la de Streamlit:
 
 ```bash
 cd web
@@ -90,6 +96,7 @@ Detalle en [`web/README.md`](web/README.md).
 │   ├── montana.py             ← lógica para andinistas
 │   ├── estilo.py              ← diseño visual (boletín de montaña)
 │   ├── mapa.py                ← mapa interactivo de la grilla de 3 km
+│   ├── exportar_agroclima.py  ← genera el forecast.json de Agroclima con el GFS de hoy
 │   ├── gfs_forecast.py        ← GFS actual desde Open-Meteo (plantilla oficial)
 │   └── ejemplo_producto.py    ← ejemplo de la plantilla (no se usa)
 ├── train/
