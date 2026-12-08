@@ -1,0 +1,95 @@
+{
+  "componentes": [
+    {
+      "nombre": "ridge",
+      "tipo": "ridge",
+      "dias_clim": 45,
+      "npc": 48,
+      "lam": 300.0
+    },
+    {
+      "nombre": "unet_a",
+      "tipo": "unet",
+      "dias_clim": null,
+      "npc": 48,
+      "npc_cnn": 0,
+      "epocas": 10,
+      "semilla": 42
+    },
+    {
+      "nombre": "unet_a_s7",
+      "tipo": "unet",
+      "dias_clim": null,
+      "npc": 48,
+      "npc_cnn": 0,
+      "epocas": 10,
+      "semilla": 7
+    },
+    {
+      "nombre": "unet_b",
+      "tipo": "unet",
+      "dias_clim": 45,
+      "npc": 48,
+      "npc_cnn": 16,
+      "epocas": 12,
+      "semilla": 42
+    },
+    {
+      "nombre": "unet_b_s7",
+      "tipo": "unet",
+      "dias_clim": 45,
+      "npc": 48,
+      "npc_cnn": 16,
+      "epocas": 12,
+      "semilla": 7
+    },
+    {
+      "nombre": "unet_res",
+      "tipo": "unet_res",
+      "dias_clim": 45,
+      "npc": 48,
+      "npc_cnn": 0,
+      "lam": 300.0,
+      "epocas": 10,
+      "semilla": 42
+    }
+  ],
+  "pesos": [
+    [
+      0.3333333333333333,
+      0.25,
+      0.25,
+      0.25
+    ],
+    [
+      0.16666666666666666,
+      0.125,
+      0.125,
+      0.125
+    ],
+    [
+      0.16666666666666666,
+      0.125,
+      0.125,
+      0.125
+    ],
+    [
+      0.16666666666666666,
+      0.125,
+      0.125,
+      0.125
+    ],
+    [
+      0.16666666666666666,
+      0.125,
+      0.125,
+      0.125
+    ],
+    [
+      0.0,
+      0.25,
+      0.25,
+      0.25
+    ]
+  ]
+}

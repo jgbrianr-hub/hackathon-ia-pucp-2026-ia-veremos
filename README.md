@@ -47,13 +47,17 @@ GFS actual (Open-Meteo, 17×13, ~27 km)
                └─ app/app.py     interfaz (Streamlit)
 ```
 
-- El producto usa **los mismos pesos** de nuestra submission final de Kaggle. Para entrenar y para la submission se usó **solo la data oficial**; el GFS de Open-Meteo es únicamente la entrada del modelo en el producto.
+- El producto usa **nuestra U-Net** (`models/modelo.pt`), la misma de la submission `unet_v2_gfs` (0.48882 en Kaggle) y uno de los componentes de nuestro mejor envío, un ensamble de 4 modelos (0.50937). Detalle en [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md). Para entrenar y para las submissions se usó **solo la data oficial**; el GFS de Open-Meteo es únicamente la entrada del modelo en el producto.
 - Sensación térmica: fórmula de *wind chill* de Environment Canada / NWS (válida con T ≤ 10 °C y viento > 4.8 km/h).
 - Semáforo (ajustable en la app): 🔴 viento ≥ 32 km/h o sensación ≤ −6 °C · 🟡 viento ≥ 22 km/h, sensación ≤ 0 °C o humedad ≥ 90 % · 🟢 el resto.
 
 ## Modelo y reproducibilidad
 
-- `train/submission_notebook.ipynb`: notebook reproducible que entrena el modelo solo con la data oficial y genera el `submission.csv` de nuestra submission final. Corre en Kaggle (GPU T4) o Colab.
+- `train/submission_notebook.ipynb`: notebook reproducible (ejecutado, con salidas) que entrena la U-Net de la app solo con la data oficial y genera su `submission.csv`. Corre en Kaggle, Colab o una GPU local (lo corrimos en una GTX 1650).
+- `train/submission_notebook_v3_ejecutado.ipynb` y `train/submission_notebook_v3b.ipynb`: la variante con ventana temporal centrada (8 semillas) que entra al ensamble final. `train/promediar_submissions.py` arma el ensamble.
+- `train/brayan/`: modelo de Brayan Chumpitaz (Ridge + U-Nets), con notebook, código y pesos.
+- `train/ENSAMBLE.md`: cómo se combinan los 4 modelos en la submission final, con los comandos para reproducirla.
+- `train/diagnostico_errores.ipynb`: diagnóstico del error fuera de muestra por variable, altitud y hora (resultados en `train/diagnostico/`).
 - La última celda (`train/celda_exportar_modelo.py`) guarda `models/modelo.pt` y `models/normalizacion.npz`, que son los que carga la app.
 - Detalle del modelo, validación y limitaciones: [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md).
 
@@ -67,8 +71,15 @@ GFS actual (Open-Meteo, 17×13, ~27 km)
 │   ├── gfs_forecast.py        ← GFS actual desde Open-Meteo (plantilla oficial)
 │   └── ejemplo_producto.py    ← ejemplo de la plantilla (no se usa)
 ├── train/
-│   ├── submission_notebook.ipynb
+│   ├── submission_notebook.ipynb          ← U-Net de la app
+│   ├── submission_notebook_v3*.ipynb      ← variante del ensamble
+│   ├── diagnostico_errores.ipynb          ← dónde falla el modelo
+│   ├── diagnostico/                       ← tablas del diagnóstico
+│   ├── brayan/                            ← modelo de Brayan (40 % del ensamble)
+│   ├── ENSAMBLE.md                        ← receta de la submission final
+│   ├── promediar_submissions.py
 │   └── celda_exportar_modelo.py
+├── docs/                      ← figuras del reporte
 ├── models/                    ← pesos del modelo final
 ├── data/                      ← aquí va static.npz (no se sube)
 └── REPORTE_PRODUCTO.md
