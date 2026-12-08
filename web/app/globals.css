@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer components {
+  .btn {
+    @apply rounded-md border border-black/15 px-3 py-1.5 text-sm hover:bg-black/5 disabled:opacity-40 dark:border-white/20 dark:hover:bg-white/10;
+  }
+  .chip {
+    @apply rounded-full border border-black/15 px-3 py-1 text-xs dark:border-white/20;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-transparent bg-foreground text-background;
+  }
+  .swatch {
+    @apply inline-block size-3 shrink-0 rounded-sm;
+  }
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+/* Higher specificity than leaflet.css, which loads after this file. */
+.leaflet-tooltip.town-label {
+  border: none;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: none;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.leaflet-tooltip.town-label::before {
+  display: none;
+}

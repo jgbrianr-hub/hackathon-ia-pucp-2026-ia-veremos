@@ -61,6 +61,24 @@ GFS actual (Open-Meteo, 17×13, ~27 km)
 - La última celda (`train/celda_exportar_modelo.py`) guarda `models/modelo.pt` y `models/normalizacion.npz`, que son los que carga la app.
 - Detalle del modelo, validación y limitaciones: [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md).
 
+## Agroclima Áncash (web)
+
+Segundo producto, en [`web/`](web/): una web responsive (celular y escritorio) para las comunidades de la zona.
+
+- **Mapa interactivo** de las predicciones de nuestro ensamble en la grilla de 3 km: temperatura mínima y máxima, humedad y viento por día.
+- **¿Se puede cultivar?** Papa, maíz, quinua, haba, cebada y kiwicha: apto / con riesgo / no apto por celda, con el motivo.
+- **Alertas urgentes** de helada o viento fuerte (hoy y mañana), en la página y como notificación del navegador; cada usuario puede guardar "mi parcela".
+
+Usa datos de demostración (jul–ago 2024, agregados diarios de nuestras predicciones, no la data oficial). Es una app Next.js independiente de la de Streamlit:
+
+```bash
+cd web
+bun install      # o npm install
+bun dev          # http://localhost:3000
+```
+
+Detalle en [`web/README.md`](web/README.md).
+
 ## Estructura
 
 ```text
@@ -79,6 +97,7 @@ GFS actual (Open-Meteo, 17×13, ~27 km)
 │   ├── ENSAMBLE.md                        ← receta de la submission final
 │   ├── promediar_submissions.py
 │   └── celda_exportar_modelo.py
+├── web/                       ← Agroclima Áncash (Next.js)
 ├── docs/                      ← figuras del reporte
 ├── models/                    ← pesos del modelo final
 ├── data/                      ← aquí va static.npz (no se sube)

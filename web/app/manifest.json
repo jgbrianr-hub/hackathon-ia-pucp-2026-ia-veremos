@@ -1,0 +1,10 @@
+{
+  "name": "Agroclima Áncash",
+  "short_name": "Agroclima",
+  "description": "Pronóstico del clima, aptitud de cultivos y alertas urgentes para la Cordillera Blanca.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0aac23",
+  "icons": [{ "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }]
+}
