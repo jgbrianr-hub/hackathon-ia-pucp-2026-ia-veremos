@@ -39,6 +39,25 @@ def grilla_muestreo(static):
     return np.stack([gx, gy], -1)[None].astype(np.float32)
 
 
+def base_gfs(Xt, static):
+    """Referencia física a 3 km: GFS de la hora t interpolado bilinealmente a la grilla WRF,
+    con la temperatura corregida por altura (-6.5 °C/km respecto del relieve suavizado a ~27 km).
+    Xt: (N, 17, 13, 4) en unidades físicas, fila 0 = norte. Devuelve (N, 70, 35, 4), fila 0 = sur."""
+    lat_g = static["gfs_lats"][::-1]
+    lon_g = static["gfs_lons"]
+    Xs = Xt[:, ::-1]
+    fi = np.interp(static["wrf_lats"], lat_g, np.arange(len(lat_g)))
+    fj = np.interp(static["wrf_lons"], lon_g, np.arange(len(lon_g)))
+    i0 = np.clip(np.floor(fi).astype(int), 0, len(lat_g) - 2); di = (fi - i0)[None, :, None, None]
+    j0 = np.clip(np.floor(fj).astype(int), 0, len(lon_g) - 2); dj = (fj - j0)[None, None, :, None]
+    A = Xs[:, i0][:, :, j0]; B = Xs[:, i0][:, :, j0 + 1]
+    C = Xs[:, i0 + 1][:, :, j0]; D = Xs[:, i0 + 1][:, :, j0 + 1]
+    out = ((A * (1 - dj) + B * dj) * (1 - di) + (C * (1 - dj) + D * dj) * di).astype(np.float32)
+    dem = static["dem"].astype(np.float32)
+    out[..., 1] -= 0.0065 * (dem - _suavizar(dem, 9))
+    return out
+
+
 def _bloque(cin, cout):
     return nn.Sequential(
         nn.Conv2d(cin, cout, 3, padding=1), nn.GroupNorm(8, cout), nn.GELU(),
@@ -48,8 +67,9 @@ def _bloque(cin, cout):
 class RedUNet(nn.Module):
     """
     Entrada: x (B, 3, 17, 13, 4) GFS normalizado [t-2, t-1, t], h (B,) hora UTC,
-             climn (B, 4, 70, 35) climatología de esa hora normalizada.
-    Salida : (B, 70, 35, 4) anomalía normalizada respecto de la climatología.
+             climn (B, 4, 70, 35) referencia normalizada: la climatología de esa hora (modo "clim")
+             o el GFS interpolado a 3 km con corrección por altura (modo "gfs").
+    Salida : (B, 70, 35, 4) desviación normalizada respecto de esa referencia.
     """
 
     def __init__(self, static, w=48, wb=64):

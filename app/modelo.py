@@ -68,9 +68,11 @@ class Modelo:
         self.torch = torch
         self.S = {k: v for k, v in np.load(norm).items()}
         ckpt = torch.load(pesos, map_location="cpu")
+        self.static = static
         if isinstance(ckpt, dict) and "estados" in ckpt:        # modelo final: ensamble de RedUNet
             from red import RedUNet
             self.tipo = "unet"
+            self.modo = ckpt.get("modo", "clim")
             self.redes = []
             for sd in ckpt["estados"]:
                 r = RedUNet(static, w=ckpt.get("ancho", 48)); r.load_state_dict(sd); r.eval(); self.redes.append(r)
@@ -83,19 +85,25 @@ class Modelo:
         torch, S = self.torch, self.S
         h = np.array([int(str(t)[-2:]) for t in times])
         CL = torch.tensor(S["clim"], dtype=torch.float32)
-        ASD = torch.tensor(S["anom_sd"], dtype=torch.float32)
-        if self.tipo == "unet":
-            CLN = torch.tensor((S["clim"] - S["y_mu"]) / S["y_sd"], dtype=torch.float32).permute(0, 3, 1, 2)
+        ESC = torch.tensor(S["rsd"] if "rsd" in S else S["anom_sd"], dtype=torch.float32)
+        if self.tipo == "unet" and self.modo == "gfs":
+            from red import base_gfs
+            BASE = torch.tensor(base_gfs(Xw[:, -1], self.static), dtype=torch.float32)
+        ymu = torch.tensor(S.get("y_mu", np.zeros(4)), dtype=torch.float32)
+        ysd = torch.tensor(S.get("y_sd", np.ones(4)), dtype=torch.float32)
         out = []
         with torch.no_grad():
             for s in range(0, len(Xw), bs):
                 x = torch.tensor((Xw[s:s + bs] - S["mu_x"]) / S["sd_x"], dtype=torch.float32)
                 hh = torch.tensor(h[s:s + bs], dtype=torch.long)
                 if self.tipo == "unet":
-                    preds = [r(x, hh.float(), CLN[hh]) for r in self.redes]
+                    R = BASE[s:s + bs] if self.modo == "gfs" else CL[hh]
+                    Rn = ((R - ymu) / ysd).permute(0, 3, 1, 2)
+                    preds = [r(x, hh.float(), Rn) for r in self.redes]
                 else:
+                    R = CL[hh]
                     preds = [r(x, hh.float()) for r in self.redes]
-                y = CL[hh] + torch.stack(preds).mean(0) * ASD
+                y = R + torch.stack(preds).mean(0) * ESC
                 out.append(y.numpy())
         Y = np.concatenate(out).astype(np.float32)
         Y[..., 0] = np.clip(Y[..., 0], 0, 100)
