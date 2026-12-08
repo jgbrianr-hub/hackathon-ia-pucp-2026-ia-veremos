@@ -2,13 +2,11 @@
 Carga el modelo de downscaling del equipo (el mismo de la submission de Kaggle)
 y lo aplica al GFS de Open-Meteo.
 
-Necesita dos archivos en models/ que genera el notebook de entrenamiento:
-    models/modelo.pt          -> state_dict de la red (solo pesos)
-    models/normalizacion.npz  -> mu_x, sd_x, clim (24,70,35,4), anom_sd (4,)
+Necesita dos archivos en models/ que genera train/submission_notebook.ipynb:
+    models/modelo.pt          -> pesos del ensamble de RedUNet (arquitectura en app/red.py)
+    models/normalizacion.npz  -> mu_x, sd_x, clim (24,70,35,4), anom_sd, y_mu, y_sd
 
-Si su arquitectura final no es la CNN del starter, reemplacen la clase Net
-(y, si hace falta, _prep) por la de su notebook. El resto de la app no cambia:
-solo necesita predecir(Xw, times, static) -> (N, 70, 35, 4).
+También acepta un state_dict de la CNN del starter (por compatibilidad).
 """
 from pathlib import Path
 
@@ -59,34 +57,49 @@ def _construir_red(static, dev):
 
 
 class Modelo:
+    """Carga el modelo final (ensamble de RedUNet) y lo aplica igual que el notebook."""
+
     def __init__(self, static, pesos=PESOS, norm=NORM):
         import torch
         if not Path(pesos).exists() or not Path(norm).exists():
             raise FileNotFoundError(
                 f"Faltan los pesos del modelo: {pesos} y/o {norm}. "
-                "Córranse las últimas celdas del notebook de entrenamiento (ver README).")
+                "Se generan al final de train/submission_notebook.ipynb (ver README).")
         self.torch = torch
-        self.dev = "cpu"
-        n = np.load(norm)
-        self.mu_x, self.sd_x = n["mu_x"], n["sd_x"]
-        self.clim = torch.tensor(n["clim"], dtype=torch.float32)
-        self.asd = torch.tensor(n["anom_sd"], dtype=torch.float32)
-        self.red = _construir_red(static, self.dev)
-        self.red.load_state_dict(torch.load(pesos, map_location=self.dev))
-        self.red.eval()
+        self.S = {k: v for k, v in np.load(norm).items()}
+        ckpt = torch.load(pesos, map_location="cpu")
+        if isinstance(ckpt, dict) and "estados" in ckpt:        # modelo final: ensamble de RedUNet
+            from red import RedUNet
+            self.tipo = "unet"
+            self.redes = []
+            for sd in ckpt["estados"]:
+                r = RedUNet(static); r.load_state_dict(sd); r.eval(); self.redes.append(r)
+        else:                                                   # CNN del starter (un solo state_dict)
+            self.tipo = "starter"
+            r = _construir_red(static, "cpu"); r.load_state_dict(ckpt); r.eval(); self.redes = [r]
 
     def predecir(self, Xw, times, bs=64):
         """Xw: (N, 3, 17, 13, 4) en unidades físicas. Devuelve (N, 70, 35, 4), fila 0 = sur."""
-        torch = self.torch
+        torch, S = self.torch, self.S
         h = np.array([int(str(t)[-2:]) for t in times])
+        CL = torch.tensor(S["clim"], dtype=torch.float32)
+        ASD = torch.tensor(S["anom_sd"], dtype=torch.float32)
+        if self.tipo == "unet":
+            CLN = torch.tensor((S["clim"] - S["y_mu"]) / S["y_sd"], dtype=torch.float32).permute(0, 3, 1, 2)
         out = []
         with torch.no_grad():
             for s in range(0, len(Xw), bs):
-                x = torch.tensor((Xw[s:s + bs] - self.mu_x) / self.sd_x, dtype=torch.float32)
+                x = torch.tensor((Xw[s:s + bs] - S["mu_x"]) / S["sd_x"], dtype=torch.float32)
                 hh = torch.tensor(h[s:s + bs], dtype=torch.long)
-                y = self.clim[hh] + self.red(x, hh.float()) * self.asd
+                if self.tipo == "unet":
+                    preds = [r(x, hh.float(), CLN[hh]) for r in self.redes]
+                else:
+                    preds = [r(x, hh.float()) for r in self.redes]
+                y = CL[hh] + torch.stack(preds).mean(0) * ASD
                 out.append(y.numpy())
-        return np.concatenate(out).astype(np.float32)
+        Y = np.concatenate(out).astype(np.float32)
+        Y[..., 0] = np.clip(Y[..., 0], 0, 100)
+        return Y
 
 
 def interpolar_gfs(Xt, static):

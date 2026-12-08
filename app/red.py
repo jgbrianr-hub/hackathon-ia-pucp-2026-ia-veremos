@@ -1,0 +1,89 @@
+"""
+Arquitectura del modelo final de IA veremos (U-Net a 3 km con relieve).
+Este mismo código está copiado tal cual en train/submission_notebook.ipynb.
+"""
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+C_METRICA = np.array([25.360, 2.0652, 2.6776, 2.0876], dtype=np.float32)  # RMSE de la climatología (métrica oficial)
+
+
+def _suavizar(a, k=9):
+    p = k // 2
+    ap = np.pad(a, p, mode="edge")
+    out = np.zeros_like(a, dtype=np.float32)
+    for di in range(k):
+        for dj in range(k):
+            out += ap[di:di + a.shape[0], dj:dj + a.shape[1]]
+    return out / (k * k)
+
+
+def rasgos_estaticos(static):
+    """(6, 70, 35): relieve, pendientes, relieve local, latitud y longitud, normalizados."""
+    dem = static["dem"].astype(np.float32)
+    dy, dx = np.gradient(dem)
+    local = dem - _suavizar(dem, 9)
+    LAT, LON = np.meshgrid(static["wrf_lats"], static["wrf_lons"], indexing="ij")
+    z = lambda a: (a - a.mean()) / (a.std() + 1e-6)
+    return np.stack([z(dem), z(dy), z(dx), z(local), z(LAT), z(LON)]).astype(np.float32)
+
+
+def grilla_muestreo(static):
+    """Coordenadas de cada celda WRF dentro de la grilla GFS, para grid_sample (1, 70, 35, 2)."""
+    glat, glon = static["gfs_lats"], static["gfs_lons"]
+    LAT, LON = np.meshgrid(static["wrf_lats"], static["wrf_lons"], indexing="ij")
+    gy = (LAT - glat[0]) / (glat[-1] - glat[0]) * 2 - 1
+    gx = (LON - glon[0]) / (glon[-1] - glon[0]) * 2 - 1
+    return np.stack([gx, gy], -1)[None].astype(np.float32)
+
+
+def _bloque(cin, cout):
+    return nn.Sequential(
+        nn.Conv2d(cin, cout, 3, padding=1), nn.GroupNorm(8, cout), nn.GELU(),
+        nn.Conv2d(cout, cout, 3, padding=1), nn.GroupNorm(8, cout), nn.GELU())
+
+
+class RedUNet(nn.Module):
+    """
+    Entrada: x (B, 3, 17, 13, 4) GFS normalizado [t-2, t-1, t], h (B,) hora UTC,
+             climn (B, 4, 70, 35) climatología de esa hora normalizada.
+    Salida : (B, 70, 35, 4) anomalía normalizada respecto de la climatología.
+    """
+
+    def __init__(self, static, w=48, wb=64):
+        super().__init__()
+        self.register_buffer("grid", torch.tensor(grilla_muestreo(static)))
+        self.register_buffer("est", torch.tensor(rasgos_estaticos(static))[None])
+        self.enc = nn.Sequential(
+            nn.Conv2d(14, wb, 3, padding=1), nn.GELU(),
+            nn.Conv2d(wb, wb, 3, padding=1), nn.GELU(),
+            nn.Conv2d(wb, wb, 3, padding=1), nn.GELU())
+        self.aprendido = nn.Parameter(torch.zeros(1, 8, 70, 35))
+        cin = wb + 12 + 6 + 8 + 4 + 2
+        self.d1 = _bloque(cin, w)
+        self.d2 = _bloque(w, 2 * w)
+        self.d3 = _bloque(2 * w, 4 * w)
+        self.u2 = _bloque(4 * w + 2 * w, 2 * w)
+        self.u1 = _bloque(2 * w + w, w)
+        self.sal = nn.Conv2d(w, 4, 1)
+
+    def forward(self, x, h, climn):
+        B = x.shape[0]
+        x = x.permute(0, 1, 4, 2, 3).reshape(B, 12, 17, 13)
+        ang = 2 * np.pi * h / 24
+        hh = torch.stack([torch.sin(ang), torch.cos(ang)], 1)[..., None, None]
+        g = self.grid.expand(B, -1, -1, -1)
+        f = self.enc(torch.cat([x, hh.expand(B, 2, 17, 13)], 1))
+        f = F.grid_sample(f, g, align_corners=True)                      # rasgos de gran escala a 3 km
+        xr = F.grid_sample(x, g, align_corners=True)                     # GFS interpolado a 3 km
+        z = torch.cat([f, xr, self.est.expand(B, -1, -1, -1), self.aprendido.expand(B, -1, -1, -1),
+                       climn, hh.expand(B, 2, 70, 35)], 1)
+        z = F.pad(z, (0, 5, 0, 2), mode="replicate")                     # 70x35 -> 72x40
+        a1 = self.d1(z)
+        a2 = self.d2(F.avg_pool2d(a1, 2))                                # 36x20
+        a3 = self.d3(F.avg_pool2d(a2, 2))                                # 18x10
+        b2 = self.u2(torch.cat([F.interpolate(a3, size=a2.shape[-2:], mode="bilinear", align_corners=False), a2], 1))
+        b1 = self.u1(torch.cat([F.interpolate(b2, size=a1.shape[-2:], mode="bilinear", align_corners=False), a1], 1))
+        return self.sal(b1)[:, :, :70, :35].permute(0, 2, 3, 1)
