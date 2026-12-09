@@ -76,21 +76,15 @@ GFS actual (Open-Meteo, 17×13, ~27 km)
 - La última celda (`train/celda_exportar_modelo.py`) guarda `models/modelo.pt` y `models/normalizacion.npz`, que son los que carga la app.
 - Detalle del modelo, validación y limitaciones: [`REPORTE_PRODUCTO.md`](REPORTE_PRODUCTO.md).
 
-## Agroclima Áncash (web)
+## Agroclima Áncash: datos en vivo y cómo correrla
 
-Segundo producto, en [`web/`](web/): una web responsive (celular y escritorio) para las comunidades de la zona.
-
-- **Mapa interactivo** de las predicciones de nuestro ensamble en la grilla de 3 km: temperatura mínima y máxima, humedad y viento por día.
-- **¿Se puede cultivar?** Papa, maíz, quinua, haba, cebada y kiwicha: apto / con riesgo / no apto por celda, con el motivo.
-- **Alertas urgentes** de helada o viento fuerte (hoy y mañana), en la página y como notificación del navegador; cada usuario puede guardar "mi parcela".
-
-Se conecta en vivo a nuestro modelo: `app/exportar_agroclima.py` descarga el GFS de hoy (Open-Meteo), lo lleva a 3 km con nuestra U-Net y escribe `web/public/data/forecast.json` con el resumen diario de los próximos días (mismo formato). Desde la raíz del repo:
+La versión publicada ya está en https://hackaton-pucp.vercel.app/. Para actualizar sus datos: `app/exportar_agroclima.py` descarga el GFS de hoy (Open-Meteo), lo lleva a 3 km con nuestra U-Net y escribe `web/public/data/forecast.json` con el resumen diario de los próximos días (mismo formato). Desde la raíz del repo:
 
 ```bash
 python app/exportar_agroclima.py --salida web/public/data/forecast.json
 ```
 
-Es una app Next.js independiente de la de Streamlit:
+Para correr la web en local (Next.js):
 
 ```bash
 cd web
