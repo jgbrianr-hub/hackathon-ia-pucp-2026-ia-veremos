@@ -1,7 +1,8 @@
 # Reporte del producto · IA veremos
 
 **Integrantes:** Brayan Chumpitaz Angeles, Korayma Heleen Nieto Ramirez, Jose Cortez Flores, Brian Jurado Gamero
-**Producto:** Ventana de Cumbre. Se ejecuta en local, ver README (`streamlit run app/app.py`)
+**Producto principal:** Agroclima Áncash, desplegado en https://hackaton-pucp.vercel.app/ (código en `web/`, datos generados con `app/exportar_agroclima.py`)
+**Segunda app:** Ventana de Cumbre, se ejecuta en local (`streamlit run app/app.py`)
 **Video pitch:** [link]
 
 ---
@@ -43,11 +44,17 @@ Una **U-Net que trabaja directamente en la grilla de 3 km** (`app/red.py`, entre
 
 ## 2. ¿Para quién es y qué problema le resuelve?
 
+**Agroclima Áncash** es para **agricultores y comunidades de la Cordillera Blanca** y para las agencias agrarias que los acompañan. Deciden qué sembrar y cuándo proteger sus cultivos de una helada o del viento con pronósticos de ~27 km que mezclan el valle del Santa con las punas. Con Agroclima ven, para su propia celda de 3 km, si cada cultivo está apto o en riesgo en los próximos 7 días y reciben alertas de helada o viento para hoy y mañana.
+
+**Ventana de Cumbre** (segunda app) es para **andinistas y guías de montaña**:
+
 Para **andinistas y guías de montaña de la Cordillera Blanca**: los guías que trabajan desde Huaraz y los visitantes que suben cada temporada a Laguna 69, Churup, Ishinca, Pisco o Vallunaraju.
 
 Antes de salir tienen que decidir **qué día y a qué hora arrancar**. Hoy lo deciden con apps de clima globales que dan un solo valor para una celda de ~27 km, que mezcla la ciudad, el valle y el glaciar. Ese número no dice cuánto frío ni cuánto viento habrá en el campo base o en la morrena. Con Ventana de Cumbre ven la sensación térmica y el viento en su punto, hora por hora, y reciben una ventana concreta para salir y el motivo si una hora no es recomendable.
 
 ## 3. ¿Cuál es la propuesta de valor del producto?
+
+**Agroclima** convierte el pronóstico de 3 km en una respuesta para la chacra (¿se puede cultivar?, ¿hay helada mañana?), gratis, desde el celular y sin instalar nada. Le avisa al agricultor con tiempo para proteger su cosecha.
 
 Ventana de Cumbre responde **"¿cuándo salgo?"** con el detalle de un modelo físico de 3 km, en segundos y gratis, en vez de un número promedio de 27 km. Menos salidas abortadas, menos exposición a viento y frío extremo, y un parte listo para compartir con la cordada.
 
@@ -59,6 +66,14 @@ Ventana de Cumbre responde **"¿cuándo salgo?"** con el detalle de un modelo f�
 - **Lista para compartir:** genera el parte en texto para WhatsApp, que es como se coordinan las cordadas.
 
 ## 5. ¿Cómo usa el producto la salida de tu modelo?
+
+**Agroclima Áncash:**
+
+1. `app/exportar_agroclima.py` descarga el GFS actual (Open-Meteo), aplica nuestra U-Net con los mismos pesos de Kaggle y obtiene RH, T, U y V cada hora en las 2,450 celdas de 3 km para los próximos días.
+2. Resume cada día (hora de Lima) por celda: temperatura mínima, máxima y media, humedad media y viento máximo, y lo escribe en `web/public/data/forecast.json`.
+3. La web (`web/`, Next.js + Leaflet) pinta esos valores sobre el mapa, evalúa la aptitud de seis cultivos con umbrales de temperatura, humedad y viento, y lanza alertas de helada (mínima ≤ −1 °C) o viento fuerte (≥ 60 km/h) para hoy y mañana.
+
+**Ventana de Cumbre:**
 
 1. `gfs_forecast.py` descarga el GFS actual de Open-Meteo para la grilla de 17×13 y lo guarda en caché por una hora.
 2. `modelo.py` arma las ventanas [t-2, t-1, t], normaliza con las mismas estadísticas del entrenamiento y aplica **nuestro modelo de Kaggle, con los mismos pesos**. Devuelve mapas de 70×35 a 3 km de RH, T, U y V para cada hora.
@@ -96,6 +111,7 @@ Lo que encontramos:
 
 ### Otras limitaciones
 
+- **Agroclima se actualiza al correr el script** (hoy, a mano). Siguiente paso: programarlo cada 6 horas con GitHub Actions. Sus umbrales por cultivo son referenciales (validar con INIA y la Agencia Agraria) y no considera lluvia, riego ni suelo.
 - **Altura:** una celda de 3 km promedia el relieve, así que una cumbre de 6,000 m aparece más baja y más templada. La app muestra la altura de la celda para que el usuario lo sepa. Siguiente paso: corrección por gradiente térmico hasta la altura exacta del punto.
 - **Variables:** el modelo no predice precipitación, nieve ni tormentas eléctricas. La humedad alta solo se usa como señal de posible nube.
 - **Datos de entrenamiento:** solo febrero a junio de 2024, temporada de lluvias. El modelo se usa en temporada seca; por eso la referencia es el GFS del día y no la climatología de entrenamiento. Falta validar con un año completo.

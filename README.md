@@ -1,10 +1,23 @@
-# ⛰️ Ventana de Cumbre · Cordillera Blanca
+# Agroclima Áncash + Ventana de Cumbre · Cordillera Blanca
 
 **Equipo IA veremos · Hackathon IA PUCP 2026**
 
-El pronóstico a 3 km que necesita un andinista o un guía para decidir **cuándo salir a la ruta**.
+Dos apps sobre el mismo modelo de IA, que lleva el pronóstico global GFS (~27 km) a la grilla de 3 km del modelo físico WRF. Las apps de clima comunes dan un solo número para el valle, la chacra y el nevado; nosotros damos uno por cada celda de 3 km.
 
-Las apps de clima comunes usan el pronóstico global GFS, con celdas de ~27 km: un mismo número para Huaraz, un campo base y un nevado. Ventana de Cumbre toma ese mismo GFS, lo pasa por nuestro modelo de IA (entrenado para imitar al modelo físico WRF a 3 km) y responde lo que importa antes de salir:
+## 🌱 Agroclima Áncash (producto principal, desplegado)
+
+**👉 https://hackaton-pucp.vercel.app/** (se abre en el celular o la computadora, sin instalar nada)
+
+Para agricultores y comunidades de la Cordillera Blanca:
+
+- **Mapa interactivo** de los próximos 7 días a 3 km: temperatura mínima y máxima, humedad y viento por celda.
+- **¿Se puede cultivar?** Papa, maíz, quinua, haba, cebada y kiwicha: apto / con riesgo / no apto en cada celda, con el motivo.
+- **Alertas urgentes** de helada o viento fuerte para hoy y mañana, "mi parcela" y notificaciones del navegador.
+- **Datos en vivo de nuestro modelo:** `app/exportar_agroclima.py` baja el GFS de hoy, lo pasa por nuestra U-Net y genera el `forecast.json` que lee la web. Código en [`web/`](web/).
+
+## ⛰️ Ventana de Cumbre (segunda app, local)
+
+Para andinistas y guías: ¿a dónde y cuándo salir a la montaña? Toma el mismo GFS de hoy, lo pasa por nuestro modelo y responde lo que importa antes de salir:
 
 - **Mapa interactivo de la cordillera:** la grilla de 3 km sobre un mapa real, por día y hora, con capas de riesgo, sensación térmica, viento, temperatura y humedad, y la opción de compararla con el GFS sin nuestro modelo.
 - **¿A dónde conviene ir?** Comparador de las 8 rutas: la mejor ventana de cada una, ordenadas de mejor a peor, y un semáforo por día para elegir destino y fecha.
